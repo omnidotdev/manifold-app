@@ -1,4 +1,7 @@
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 /** A billing entity a signed-in user asks to read */
 type BillingEntity = {
@@ -36,19 +39,13 @@ export const canReadBillingEntity = (
 };
 
 /**
- * Value of one entitlement as a string, or null when absent. Aether serves
- * entitlement values as JSON, so a numeric limit arrives as a number even
- * though the shared type says string; normalize both shapes here
+ * Value of one entitlement as Aether sent it, or null when absent. Aether
+ * serves entitlement values as JSON (limits and flags as numbers, the tier as a
+ * string), so callers read the value by type rather than as a string
  */
 export const findEntitlementValue = (
   entitlements: EntitlementsResponse | null | undefined,
   featureKey: string,
-): string | null => {
-  const value: unknown = entitlements?.entitlements.find(
-    (e) => e.featureKey === featureKey,
-  )?.value;
-
-  if (value === null || value === undefined) return null;
-
-  return String(value);
-};
+): EntitlementValue =>
+  entitlements?.entitlements.find((e) => e.featureKey === featureKey)?.value ??
+  null;

@@ -4,12 +4,13 @@ import getTierFromEntitlements from "./getTierFromEntitlements";
 
 import type {
   Entitlement,
+  EntitlementValue,
   EntitlementsResponse,
 } from "@/lib/providers/billing";
 
 const makeEntitlement = (
   featureKey: string,
-  value: string | null,
+  value: EntitlementValue,
 ): Entitlement => ({
   id: `ent_${featureKey}`,
   productId: "prod_test",
@@ -48,7 +49,7 @@ describe("getTierFromEntitlements", () => {
   test("finds the tier among other entitlements", () => {
     const result = getTierFromEntitlements(
       makeEntitlements([
-        makeEntitlement("seats", "5"),
+        makeEntitlement("seats", 5),
         makeEntitlement("tier", "hobby"),
       ]),
     );
@@ -57,7 +58,7 @@ describe("getTierFromEntitlements", () => {
 
   test("returns null when no tier entitlement is present", () => {
     const result = getTierFromEntitlements(
-      makeEntitlements([makeEntitlement("seats", "5")]),
+      makeEntitlements([makeEntitlement("seats", 5)]),
     );
     expect(result).toBeNull();
   });
@@ -67,6 +68,25 @@ describe("getTierFromEntitlements", () => {
       makeEntitlements([makeEntitlement("tier", null)]),
     );
     expect(result).toBeNull();
+  });
+
+  test("returns null for a numeric or boolean tier value", () => {
+    expect(
+      getTierFromEntitlements(makeEntitlements([makeEntitlement("tier", 1)])),
+    ).toBeNull();
+    expect(
+      getTierFromEntitlements(
+        makeEntitlements([makeEntitlement("tier", true)]),
+      ),
+    ).toBeNull();
+  });
+
+  test("returns null for an empty tier value", () => {
+    expect(
+      getTierFromEntitlements(
+        makeEntitlements([makeEntitlement("tier", '""')]),
+      ),
+    ).toBeNull();
   });
 
   test("returns null for null or undefined input", () => {

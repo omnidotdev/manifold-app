@@ -5,7 +5,10 @@ import {
   findEntitlementValue,
 } from "./entitlementAccess";
 
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 const WORKSPACE_ID = "6f1c2e0a-3b6d-4f43-9a51-0c1f8d2b7e11";
 const OTHER_WORKSPACE_ID = "0b7d9f3e-5a2c-4e18-8c6b-2d4f1a9e3c55";
@@ -62,42 +65,48 @@ describe("canReadBillingEntity", () => {
 
 /**
  * Build an entitlements response from raw wire values. Aether sends JSON, so a
- * numeric limit arrives as a number although the shared type says string
+ * numeric limit arrives as a number and the tier as a string
  */
-const wire = (values: Record<string, unknown>): EntitlementsResponse =>
-  ({
-    billingAccountId: "acct_test",
-    entityType: "organization",
-    entityId: WORKSPACE_ID,
-    entitlementVersion: 1,
-    entitlements: Object.entries(values).map(([featureKey, value]) => ({
-      id: `ent_${featureKey}`,
-      productId: "manifold",
-      featureKey,
-      value,
-      source: "subscription",
-      validFrom: "2026-01-01T00:00:00.000Z",
-      validUntil: null,
-    })),
-  }) as unknown as EntitlementsResponse;
+const wire = (
+  values: Record<string, EntitlementValue>,
+): EntitlementsResponse => ({
+  billingAccountId: "acct_test",
+  entityType: "organization",
+  entityId: WORKSPACE_ID,
+  entitlementVersion: 1,
+  entitlements: Object.entries(values).map(([featureKey, value]) => ({
+    id: `ent_${featureKey}`,
+    productId: "manifold",
+    featureKey,
+    value,
+    source: "subscription",
+    validFrom: "2026-01-01T00:00:00.000Z",
+    validUntil: null,
+  })),
+});
 
 describe("findEntitlementValue", () => {
-  test("reads a numeric limit sent as a JSON number", () => {
+  test("keeps a numeric limit sent as a JSON number a number", () => {
     expect(
       findEntitlementValue(wire({ max_namespaces: 3 }), "max_namespaces"),
-    ).toBe("3");
+    ).toBe(3);
     expect(
       findEntitlementValue(wire({ max_namespaces: -1 }), "max_namespaces"),
-    ).toBe("-1");
+    ).toBe(-1);
     expect(
       findEntitlementValue(wire({ private_repos: 0 }), "private_repos"),
-    ).toBe("0");
+    ).toBe(0);
   });
 
-  test("reads a numeric limit sent as a string", () => {
+  test("keeps a numeric limit sent as a string a string", () => {
     expect(
       findEntitlementValue(wire({ max_namespaces: "3" }), "max_namespaces"),
     ).toBe("3");
+  });
+
+  test("keeps a boolean flag a boolean", () => {
+    expect(findEntitlementValue(wire({ sso: true }), "sso")).toBe(true);
+    expect(findEntitlementValue(wire({ sso: false }), "sso")).toBe(false);
   });
 
   test("reads a string tier", () => {
@@ -110,5 +119,6 @@ describe("findEntitlementValue", () => {
     );
     expect(findEntitlementValue(wire({ tier: null }), "tier")).toBe(null);
     expect(findEntitlementValue(null, "tier")).toBe(null);
+    expect(findEntitlementValue(undefined, "tier")).toBe(null);
   });
 });

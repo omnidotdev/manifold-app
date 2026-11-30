@@ -8,6 +8,7 @@ import {
 export type {
   BillingProvider,
   Entitlement,
+  EntitlementValue,
   EntitlementsResponse,
   Price,
   Subscription,
