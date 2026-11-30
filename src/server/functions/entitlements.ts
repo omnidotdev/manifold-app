@@ -8,7 +8,10 @@ import {
 import { serviceBilling } from "@/lib/providers/billing";
 import { authMiddleware } from "@/server/middleware";
 
-import type { EntitlementsResponse } from "@/lib/providers/billing";
+import type {
+  EntitlementValue,
+  EntitlementsResponse,
+} from "@/lib/providers/billing";
 
 const entitySchema = z.object({
   entityType: z.string(),
@@ -67,7 +70,7 @@ export const getEntitlements = createServerFn({ method: "POST" })
 export const checkEntitlement = createServerFn({ method: "POST" })
   .validator((data) => checkEntitlementSchema.parse(data))
   .middleware([authMiddleware])
-  .handler(async ({ data, context }): Promise<string | null> => {
+  .handler(async ({ data, context }): Promise<EntitlementValue> => {
     requireBillingAccess(data, context);
 
     const entitlements = await serviceBilling.getEntitlements(
