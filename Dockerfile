@@ -23,6 +23,9 @@ ARG VITE_AUTHZ_ENABLED
 ARG VITE_FLAGS_API_HOST
 ARG VITE_FLAGS_CLIENT_KEY
 
+# The built commit becomes the build id (thornberry appBuildId), so a tab
+# left open across a deploy can tell it is behind
+ARG GIT_SHA=unknown
 RUN bun run build
 
 # Run (Node runtime needed for TanStack Start/Nitro)
