@@ -4,7 +4,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useLocation, useRouteContext } from "@tanstack/react-router";
 import { ExternalLinkIcon, Menu as MenuIcon } from "lucide-react";
 
-import ManifoldMark from "@/components/brand/ManifoldMark";
 import { InternalLink } from "@/components/core";
 import { ThemeToggle } from "@/components/layout";
 import {
@@ -73,7 +72,15 @@ const Header = () => {
         <div className="flex min-w-0 items-center gap-2">
           <InternalLink to="/" variant="unstyled">
             <span className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight">
-              <ManifoldMark className="h-6 w-6 text-[#6aa6ff]" />
+              {/* Synced catalog mark (`bun brand:sync`) */}
+              <img
+                src="/brand/mark.svg"
+                alt=""
+                aria-hidden
+                width={24}
+                height={24}
+                className="size-6 shrink-0"
+              />
               <span className="text-white">Manifold</span>
             </span>
           </InternalLink>
