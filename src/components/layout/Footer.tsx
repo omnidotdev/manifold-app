@@ -17,7 +17,7 @@ import app from "@/lib/config/app.config";
 const Footer = () => (
   <AppFooter
     appLogo={
-      <img src="/img/favicon-32x32.png" alt="" className="size-4" aria-hidden />
+      <img src="/brand/mark.svg" alt="" className="size-4" aria-hidden />
     }
     appSymbol={app.icon}
     docsUrl={app.docsUrl}

@@ -2,6 +2,9 @@
  * Application configuration.
  */
 const app = {
+  // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`).
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
+  productId: "manifold",
   name: "Manifold",
   // Product symbol, mirrors the omni-api catalog SSOT (`catalog/products.ts`
   // manifold `icon`). Used in the "Made with <symbol> by Omni" footer credit.

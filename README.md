@@ -41,6 +41,14 @@ bun build
 bun start
 ```
 
+## Brand Kit
+
+The logo, favicons, and app icons come from the Omni product catalog, not hand-kept files. `bun brand:sync` pulls the kit for the `productId` in `src/lib/config/app.config.ts` into `public/brand/` (and copies the favicon to `public/favicon.ico`). Commit the result, and run it again whenever the catalog logo changes:
+
+```bash
+bun brand:sync
+```
+
 ## License
 
 The code in this repository is licensed under Apache 2.0, &copy; [Omni LLC](https://omni.dev). See [LICENSE.md](LICENSE.md) for more information.
