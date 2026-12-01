@@ -1,5 +1,8 @@
 import { workspacesUrl } from "@omnidotdev/providers/react";
-import { WorkspaceSwitcher as SharedWorkspaceSwitcher } from "@omnidotdev/thornberry/workspace-switcher";
+import {
+  WorkspaceSwitcher as SharedWorkspaceSwitcher,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 
 import { ACCOUNT_URL } from "@/lib/config/env.config";
 import { useWorkspace } from "@/lib/context";
@@ -22,13 +25,7 @@ const WorkspaceSwitcher = ({ loginHint }: { loginHint?: string | null }) => {
 
   return (
     <SharedWorkspaceSwitcher
-      workspaces={workspaces.map((workspace) => ({
-        id: workspace.id,
-        name: workspace.name,
-        slug: workspace.slug,
-        logo: workspace.logo,
-        badge: workspace.type === "personal" ? "Personal" : null,
-      }))}
+      workspaces={workspaces.map((workspace) => toWorkspaceOption(workspace))}
       currentWorkspaceId={activeWorkspace?.id}
       onSelect={setActiveWorkspace}
       manageUrl={manageUrl}

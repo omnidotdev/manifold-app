@@ -1,9 +1,13 @@
 import { workspacesUrl } from "@omnidotdev/providers/react";
 import { Button, buttonVariants } from "@omnidotdev/thornberry/button";
+import {
+  WorkspaceAvatar,
+  WorkspaceLabel,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Boxes, Plus, RefreshCw } from "lucide-react";
 
-import { Avatar } from "@/components/ui/avatar";
 import authClient from "@/lib/auth/authClient";
 import useHubLoginHint from "@/lib/auth/useHubLoginHint";
 import { ACCOUNT_URL } from "@/lib/config/env.config";
@@ -52,7 +56,7 @@ function OrganizationsPage() {
         <div>
           <h1 className="font-semibold text-2xl leading-tight">Workspaces</h1>
           <p className="text-muted-foreground text-sm">
-            Organizations you belong to. Switch the active one from the header.
+            Workspaces you belong to. Switch the active one from the header.
           </p>
         </div>
 
@@ -80,21 +84,13 @@ function OrganizationsPage() {
             params={{ workspaceSlug: org.slug }}
             className="block rounded-lg border p-4 transition-colors hover:bg-muted"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex min-w-0 items-center gap-2">
-                <Avatar
-                  size="sm"
-                  src={org.logo ?? undefined}
-                  alt={org.slug}
-                  fallback={org.slug.charAt(0).toUpperCase()}
-                />
-                <h2 className="truncate font-semibold">{org.slug}</h2>
-              </div>
-              {org.type === "personal" && (
-                <span className="rounded bg-muted px-2 py-1 text-xs">
-                  Personal
-                </span>
-              )}
+            <div className="flex min-w-0 items-center gap-3">
+              <WorkspaceAvatar workspace={org} size="md" />
+              <WorkspaceLabel
+                workspace={toWorkspaceOption(org, {
+                  name: org.name || org.slug,
+                })}
+              />
             </div>
             <p className="mt-1 text-muted-foreground text-sm">
               {org.roles.join(", ")}
