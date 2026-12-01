@@ -10,7 +10,9 @@ test.describe("Pricing Page", () => {
   test("displays free tier", async ({ pricingPage }) => {
     await pricingPage.goto();
     // Free tier is hardcoded, always visible
-    await expect(pricingPage.page.getByText("Free")).toBeVisible();
+    await expect(
+      pricingPage.page.getByText("Free", { exact: true }),
+    ).toBeVisible();
   });
 
   test("displays FAQ section", async ({ pricingPage }) => {

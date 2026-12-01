@@ -12,7 +12,7 @@ const createPricingPageObject = ({ page, context }: PageObjectContext) =>
     name: "Pricing",
     baseUrl: "/pricing",
     // Page-specific helpers
-    getHeading: () => page.getByRole("heading", { name: /pricing/i }),
+    getHeading: () => page.getByRole("heading", { name: /grow your hub/i }),
     getPriceCards: () => page.locator("article"),
     getMonthlyTab: () => page.getByRole("tab", { name: /monthly/i }),
     getYearlyTab: () => page.getByRole("tab", { name: /yearly/i }),

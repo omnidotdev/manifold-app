@@ -3,7 +3,7 @@ import test, { expect } from "../src/test/e2e/util/test";
 test.describe("Home Page", () => {
   test("loads successfully", async ({ homePage }) => {
     await homePage.goto();
-    await expect(homePage.page).toHaveTitle(/TanStack Start Template/);
+    await expect(homePage.page).toHaveTitle(/Manifold/);
   });
 
   test("renders header", async ({ homePage }) => {
