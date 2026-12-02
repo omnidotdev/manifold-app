@@ -17,9 +17,13 @@ import ScanBadge from "@/components/registry/ScanBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  useNamespaceByNameQuery,
+  useNamespaceRepositoryQuery,
   useRepositoryQuery,
 } from "@/generated/graphql";
+import {
+  useRepositoryArtifacts,
+  useRepositoryTags,
+} from "@/lib/graphql/listQueries";
 import {
   ARTIFACT_TYPE_COLORS,
   ARTIFACT_TYPE_LABELS,
@@ -69,15 +73,15 @@ const truncateDigest = (digest: string): string => {
 function RepositoryDetailPage() {
   const { namespaceName, repoName } = Route.useParams();
 
-  // First, resolve the repo rowId via namespace lookup
-  const { data: nsData, isLoading: nsLoading } = useNamespaceByNameQuery({
-    name: namespaceName,
+  // First, resolve the repo rowId by its name within the namespace
+  const { data: nsData, isLoading: nsLoading } = useNamespaceRepositoryQuery({
+    namespaceName,
+    repositoryName: repoName,
   });
 
-  const namespace = nsData?.namespaceByName;
-  const repoEntry = namespace?.repositories.nodes
-    ?.filter((n): n is NonNullable<typeof n> => n != null)
-    .find((r) => r.name === repoName);
+  const repoEntry = nsData?.namespaceByName?.repositories.nodes?.find(
+    (r): r is NonNullable<typeof r> => r?.name === repoName,
+  );
 
   // Fetch full repository details once we have the rowId
   const { data: repoData, isLoading: repoLoading } = useRepositoryQuery(
@@ -85,16 +89,26 @@ function RepositoryDetailPage() {
     { enabled: !!repoEntry?.rowId },
   );
 
+  // Artifacts and tags load in full, page by page, alongside the repository
+  const listVariables = { rowId: repoEntry?.rowId ?? "" };
+  const listOptions = { enabled: !!repoEntry?.rowId };
+  const { data: artifactsData, isLoading: artifactsLoading } =
+    useRepositoryArtifacts(listVariables, listOptions);
+  const { data: tagsData, isLoading: tagsLoading } = useRepositoryTags(
+    listVariables,
+    listOptions,
+  );
+
   const repository = repoData?.repository;
   const artifacts =
-    repository?.artifacts.nodes?.filter(
+    artifactsData?.repository?.artifacts.nodes?.filter(
       (n): n is NonNullable<typeof n> => n != null,
     ) ?? [];
   const tags =
-    repository?.tags.nodes?.filter(
+    tagsData?.repository?.tags.nodes?.filter(
       (n): n is NonNullable<typeof n> => n != null,
     ) ?? [];
-  const isLoading = nsLoading || repoLoading;
+  const isLoading = nsLoading || repoLoading || artifactsLoading || tagsLoading;
 
   const artifactType =
     repository?.artifactType && isValidArtifactType(repository.artifactType)

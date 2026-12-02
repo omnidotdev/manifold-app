@@ -1,5 +1,5 @@
-query Namespaces($condition: NamespaceCondition, $first: Int, $offset: Int) {
-  namespaces(condition: $condition, first: $first, offset: $offset) {
+query Namespaces($condition: NamespaceCondition, $first: Int, $after: Cursor) {
+  namespaces(condition: $condition, first: $first, after: $after) {
     nodes {
       id
       rowId
@@ -10,36 +10,11 @@ query Namespaces($condition: NamespaceCondition, $first: Int, $offset: Int) {
         totalCount
       }
     }
-    totalCount
-  }
-}
-
-query Namespace($rowId: UUID!) {
-  namespace(rowId: $rowId) {
-    id
-    rowId
-    name
-    description
-    createdAt
-    updatedAt
-    repositories {
-      nodes {
-        id
-        rowId
-        name
-        description
-        artifactType
-        isPublic
-        createdAt
-        artifacts {
-          totalCount
-        }
-        tags {
-          totalCount
-        }
-      }
-      totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
     }
+    totalCount
   }
 }
 
@@ -49,13 +24,18 @@ query NamespaceByName($name: String!) {
     rowId
     name
     description
-    repositories {
+  }
+}
+
+query NamespaceRepository($namespaceName: String!, $repositoryName: String!) {
+  namespaceByName(name: $namespaceName) {
+    id
+    rowId
+    repositories(condition: { name: $repositoryName }, first: 1) {
       nodes {
         id
         rowId
         name
-        artifactType
-        isPublic
       }
     }
   }

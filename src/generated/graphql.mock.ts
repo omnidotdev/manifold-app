@@ -252,7 +252,7 @@ export const mockDeleteTagMutation = (resolver: GraphQLResponseResolver<Types.De
  * @example
  * mockNamespacesQuery(
  *   ({ query, variables }) => {
- *     const { condition, first, offset } = variables;
+ *     const { condition, first, after } = variables;
  *     return HttpResponse.json({
  *       data: { namespaces }
  *     })
@@ -263,28 +263,6 @@ export const mockDeleteTagMutation = (resolver: GraphQLResponseResolver<Types.De
 export const mockNamespacesQuery = (resolver: GraphQLResponseResolver<Types.NamespacesQuery, Types.NamespacesQueryVariables>, options?: RequestHandlerOptions) =>
   graphql.query<Types.NamespacesQuery, Types.NamespacesQueryVariables>(
     'Namespaces',
-    resolver,
-    options
-  )
-
-/**
- * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
- * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
- * @see https://mswjs.io/docs/basics/response-resolver
- * @example
- * mockNamespaceQuery(
- *   ({ query, variables }) => {
- *     const { rowId } = variables;
- *     return HttpResponse.json({
- *       data: { namespace }
- *     })
- *   },
- *   requestOptions
- * )
- */
-export const mockNamespaceQuery = (resolver: GraphQLResponseResolver<Types.NamespaceQuery, Types.NamespaceQueryVariables>, options?: RequestHandlerOptions) =>
-  graphql.query<Types.NamespaceQuery, Types.NamespaceQueryVariables>(
-    'Namespace',
     resolver,
     options
   )
@@ -316,6 +294,28 @@ export const mockNamespaceByNameQuery = (resolver: GraphQLResponseResolver<Types
  * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
  * @see https://mswjs.io/docs/basics/response-resolver
  * @example
+ * mockNamespaceRepositoryQuery(
+ *   ({ query, variables }) => {
+ *     const { namespaceName, repositoryName } = variables;
+ *     return HttpResponse.json({
+ *       data: { namespaceByName }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockNamespaceRepositoryQuery = (resolver: GraphQLResponseResolver<Types.NamespaceRepositoryQuery, Types.NamespaceRepositoryQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<Types.NamespaceRepositoryQuery, Types.NamespaceRepositoryQueryVariables>(
+    'NamespaceRepository',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
  * mockRepositoryQuery(
  *   ({ query, variables }) => {
  *     const { rowId } = variables;
@@ -338,9 +338,53 @@ export const mockRepositoryQuery = (resolver: GraphQLResponseResolver<Types.Repo
  * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
  * @see https://mswjs.io/docs/basics/response-resolver
  * @example
+ * mockRepositoryArtifactsQuery(
+ *   ({ query, variables }) => {
+ *     const { rowId, first, after } = variables;
+ *     return HttpResponse.json({
+ *       data: { repository }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockRepositoryArtifactsQuery = (resolver: GraphQLResponseResolver<Types.RepositoryArtifactsQuery, Types.RepositoryArtifactsQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<Types.RepositoryArtifactsQuery, Types.RepositoryArtifactsQueryVariables>(
+    'RepositoryArtifacts',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockRepositoryTagsQuery(
+ *   ({ query, variables }) => {
+ *     const { rowId, first, after } = variables;
+ *     return HttpResponse.json({
+ *       data: { repository }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockRepositoryTagsQuery = (resolver: GraphQLResponseResolver<Types.RepositoryTagsQuery, Types.RepositoryTagsQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<Types.RepositoryTagsQuery, Types.RepositoryTagsQueryVariables>(
+    'RepositoryTags',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
  * mockRepositoriesByNamespaceQuery(
  *   ({ query, variables }) => {
- *     const { namespaceId, first, offset } = variables;
+ *     const { namespaceId, first, after } = variables;
  *     return HttpResponse.json({
  *       data: { repositories }
  *     })

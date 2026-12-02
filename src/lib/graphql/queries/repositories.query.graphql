@@ -15,7 +15,18 @@ query Repository($rowId: UUID!) {
       rowId
       name
     }
-    artifacts(orderBy: [PRIMARY_KEY_DESC]) {
+    artifacts {
+      totalCount
+    }
+    tags {
+      totalCount
+    }
+  }
+}
+
+query RepositoryArtifacts($rowId: UUID!, $first: Int, $after: Cursor) {
+  repository(rowId: $rowId) {
+    artifacts(orderBy: [PRIMARY_KEY_DESC], first: $first, after: $after) {
       nodes {
         id
         rowId
@@ -36,9 +47,17 @@ query Repository($rowId: UUID!) {
           }
         }
       }
-      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
     }
-    tags {
+  }
+}
+
+query RepositoryTags($rowId: UUID!, $first: Int, $after: Cursor) {
+  repository(rowId: $rowId) {
+    tags(first: $first, after: $after) {
       nodes {
         id
         rowId
@@ -62,16 +81,23 @@ query Repository($rowId: UUID!) {
           }
         }
       }
-      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
     }
   }
 }
 
-query RepositoriesByNamespace($namespaceId: UUID!, $first: Int, $offset: Int) {
+query RepositoriesByNamespace(
+  $namespaceId: UUID!
+  $first: Int
+  $after: Cursor
+) {
   repositories(
     condition: { namespaceId: $namespaceId }
     first: $first
-    offset: $offset
+    after: $after
   ) {
     nodes {
       id
@@ -88,6 +114,10 @@ query RepositoriesByNamespace($namespaceId: UUID!, $first: Int, $offset: Int) {
       tags {
         totalCount
       }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
     }
     totalCount
   }

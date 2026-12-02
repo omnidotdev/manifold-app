@@ -16,10 +16,8 @@ import { useState } from "react";
 import CreateRepositoryModal from "@/components/namespace/CreateRepositoryModal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {
-  useNamespaceByNameQuery,
-  useRepositoriesByNamespaceQuery,
-} from "@/generated/graphql";
+import { useNamespaceByNameQuery } from "@/generated/graphql";
+import { useRepositoriesByNamespace } from "@/lib/graphql/listQueries";
 import {
   ARTIFACT_TYPE_COLORS,
   ARTIFACT_TYPE_LABELS,
@@ -53,7 +51,7 @@ function NamespaceDetailPage() {
 
   // Fetch full repository details once we have the namespace rowId
   const { data: reposData, isLoading: reposLoading } =
-    useRepositoriesByNamespaceQuery(
+    useRepositoriesByNamespace(
       { namespaceId: namespace?.rowId ?? "" },
       { enabled: !!namespace?.rowId },
     );

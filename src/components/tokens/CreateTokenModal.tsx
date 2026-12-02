@@ -21,9 +21,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  useNamespacesQuery,
-  useRepositoriesByNamespaceQuery,
-} from "@/generated/graphql";
+  useNamespaces,
+  useRepositoriesByNamespace,
+} from "@/lib/graphql/listQueries";
 import { createToken } from "@/server/functions/tokens";
 
 interface Props {
@@ -65,11 +65,11 @@ const CreateTokenModal = ({ open, onOpenChange, onSuccess }: Props) => {
   const [copied, setCopied] = useState(false);
 
   // Fetch namespaces for dropdown
-  const { data: namespacesData } = useNamespacesQuery();
+  const { data: namespacesData } = useNamespaces();
   const namespaces = namespacesData?.namespaces?.nodes?.filter(Boolean) ?? [];
 
   // Fetch repositories when a namespace is selected
-  const { data: reposData } = useRepositoriesByNamespaceQuery(
+  const { data: reposData } = useRepositoriesByNamespace(
     { namespaceId },
     { enabled: !!namespaceId },
   );
