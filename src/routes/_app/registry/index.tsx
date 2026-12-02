@@ -6,11 +6,9 @@ import { useState } from "react";
 
 import CreateNamespaceModal from "@/components/namespace/CreateNamespaceModal";
 import { Input } from "@/components/ui/input";
-import {
-  useNamespacesQuery,
-  useSearchRepositoriesQuery,
-} from "@/generated/graphql";
+import { useSearchRepositoriesQuery } from "@/generated/graphql";
 import { useWorkspace } from "@/lib/context";
+import { useNamespaces } from "@/lib/graphql/listQueries";
 import {
   ARTIFACT_TYPE_COLORS,
   ARTIFACT_TYPE_LABELS,
@@ -37,7 +35,7 @@ function RegistryPage() {
 
   // Scope the registry to the active workspace. With no active workspace, fall
   // back to the server's org-isolated default (all the viewer's namespaces).
-  const { data, isLoading } = useNamespacesQuery(
+  const { data, isLoading } = useNamespaces(
     activeWorkspace
       ? { condition: { organizationId: activeWorkspace.id } }
       : {},

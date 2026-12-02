@@ -135,24 +135,6 @@ export type ApiTokenFilter = {
   tokenPrefix?: InputMaybe<StringFilter>;
 };
 
-/** An input for mutations affecting `ApiToken` */
-export type ApiTokenInput = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  createdBy: Scalars['String']['input'];
-  description?: InputMaybe<Scalars['String']['input']>;
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  lastUsedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  name: Scalars['String']['input'];
-  namespaceId: Scalars['UUID']['input'];
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  scope?: InputMaybe<Scalars['String']['input']>;
-  tokenHash: Scalars['String']['input'];
-  tokenPrefix: Scalars['String']['input'];
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 /** Methods to use when ordering `ApiToken`. */
 export enum ApiTokenOrderBy {
   CreatedByAsc = 'CREATED_BY_ASC',
@@ -174,24 +156,6 @@ export enum ApiTokenOrderBy {
   TokenPrefixDesc = 'TOKEN_PREFIX_DESC'
 }
 
-/** Represents an update to a `ApiToken`. Fields that are set will be updated. */
-export type ApiTokenPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  createdBy?: InputMaybe<Scalars['String']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  lastUsedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  namespaceId?: InputMaybe<Scalars['UUID']['input']>;
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  scope?: InputMaybe<Scalars['String']['input']>;
-  tokenHash?: InputMaybe<Scalars['String']['input']>;
-  tokenPrefix?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 export type Artifact = Node & {
   __typename?: 'Artifact';
   /** Reads and enables pagination through a set of `CargoMetadatum`. */
@@ -206,6 +170,8 @@ export type Artifact = Node & {
   mediaType: Scalars['String']['output'];
   /** Reads and enables pagination through a set of `NpmMetadatum`. */
   npmMetadata: NpmMetadatumConnection;
+  /** Reads and enables pagination through a set of `PypiMetadatum`. */
+  pypiMetadata: PypiMetadatumConnection;
   /** Reads a single `Repository` that is related to this `Artifact`. */
   repository?: Maybe<Repository>;
   repositoryId: Scalars['UUID']['output'];
@@ -245,6 +211,18 @@ export type ArtifactNpmMetadataArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<NpmMetadatumOrderBy>>;
+};
+
+
+export type ArtifactPypiMetadataArgs = {
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+  before?: InputMaybe<Scalars['Cursor']['input']>;
+  condition?: InputMaybe<PypiMetadatumCondition>;
+  filter?: InputMaybe<PypiMetadatumFilter>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<PypiMetadatumOrderBy>>;
 };
 
 
@@ -330,6 +308,10 @@ export type ArtifactFilter = {
   npmMetadataExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Checks for any expressions in this list. */
   or?: InputMaybe<Array<ArtifactFilter>>;
+  /** Filter by the object’s `pypiMetadata` relation. */
+  pypiMetadata?: InputMaybe<ArtifactToManyPypiMetadatumFilter>;
+  /** Some related `pypiMetadata` exist. */
+  pypiMetadataExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `repository` relation. */
   repository?: InputMaybe<RepositoryFilter>;
   /** Filter by the object’s `repositoryId` field. */
@@ -417,6 +399,16 @@ export type ArtifactToManyNpmMetadatumFilter = {
   some?: InputMaybe<NpmMetadatumFilter>;
 };
 
+/** A filter to be used against many `PypiMetadatum` object types. All fields are combined with a logical ‘and.’ */
+export type ArtifactToManyPypiMetadatumFilter = {
+  /** Every related `PypiMetadatum` matches the filter criteria. All fields are combined with a logical ‘and.’ */
+  every?: InputMaybe<PypiMetadatumFilter>;
+  /** No related `PypiMetadatum` matches the filter criteria. All fields are combined with a logical ‘and.’ */
+  none?: InputMaybe<PypiMetadatumFilter>;
+  /** Some related `PypiMetadatum` matches the filter criteria. All fields are combined with a logical ‘and.’ */
+  some?: InputMaybe<PypiMetadatumFilter>;
+};
+
 /** A filter to be used against many `ScanResult` object types. All fields are combined with a logical ‘and.’ */
 export type ArtifactToManyScanResultFilter = {
   /** Every related `ScanResult` matches the filter criteria. All fields are combined with a logical ‘and.’ */
@@ -435,6 +427,21 @@ export type ArtifactToManyTagFilter = {
   none?: InputMaybe<TagFilter>;
   /** Some related `Tag` matches the filter criteria. All fields are combined with a logical ‘and.’ */
   some?: InputMaybe<TagFilter>;
+};
+
+export type AuditLog = Node & {
+  __typename?: 'AuditLog';
+  action: Scalars['String']['output'];
+  createdAt?: Maybe<Scalars['Datetime']['output']>;
+  details?: Maybe<Scalars['JSON']['output']>;
+  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
+  id: Scalars['ID']['output'];
+  organizationId?: Maybe<Scalars['String']['output']>;
+  requestId?: Maybe<Scalars['String']['output']>;
+  resource: Scalars['String']['output'];
+  resourceId?: Maybe<Scalars['String']['output']>;
+  rowId: Scalars['UUID']['output'];
+  userId?: Maybe<Scalars['String']['output']>;
 };
 
 /** A filter to be used against Boolean fields. All fields are combined with a logical ‘and.’ */
@@ -541,23 +548,6 @@ export type CargoMetadatumFilter = {
   vers?: InputMaybe<StringFilter>;
 };
 
-/** An input for mutations affecting `CargoMetadatum` */
-export type CargoMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  cksum: Scalars['String']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deps?: InputMaybe<Scalars['JSON']['input']>;
-  features?: InputMaybe<Scalars['JSON']['input']>;
-  links?: InputMaybe<Scalars['String']['input']>;
-  name: Scalars['String']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  rustVersion?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  v?: InputMaybe<Scalars['Int']['input']>;
-  vers: Scalars['String']['input'];
-  yanked?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
 /** Methods to use when ordering `CargoMetadatum`. */
 export enum CargoMetadatumOrderBy {
   ArtifactIdAsc = 'ARTIFACT_ID_ASC',
@@ -572,23 +562,6 @@ export enum CargoMetadatumOrderBy {
   VersAsc = 'VERS_ASC',
   VersDesc = 'VERS_DESC'
 }
-
-/** Represents an update to a `CargoMetadatum`. Fields that are set will be updated. */
-export type CargoMetadatumPatch = {
-  artifactId?: InputMaybe<Scalars['UUID']['input']>;
-  cksum?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  deps?: InputMaybe<Scalars['JSON']['input']>;
-  features?: InputMaybe<Scalars['JSON']['input']>;
-  links?: InputMaybe<Scalars['String']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  rustVersion?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  v?: InputMaybe<Scalars['Int']['input']>;
-  vers?: InputMaybe<Scalars['String']['input']>;
-  yanked?: InputMaybe<Scalars['Boolean']['input']>;
-};
 
 export type ContainerMetadatum = Node & {
   __typename?: 'ContainerMetadatum';
@@ -649,16 +622,6 @@ export type ContainerMetadatumFilter = {
   or?: InputMaybe<Array<ContainerMetadatumFilter>>;
 };
 
-/** An input for mutations affecting `ContainerMetadatum` */
-export type ContainerMetadatumInput = {
-  architecture?: InputMaybe<Scalars['String']['input']>;
-  artifactId: Scalars['UUID']['input'];
-  configDigest?: InputMaybe<Scalars['String']['input']>;
-  layerDigests?: InputMaybe<Scalars['JSON']['input']>;
-  os?: InputMaybe<Scalars['String']['input']>;
-  schemaVersion: Scalars['Int']['input'];
-};
-
 /** Methods to use when ordering `ContainerMetadatum`. */
 export enum ContainerMetadatumOrderBy {
   ArtifactIdAsc = 'ARTIFACT_ID_ASC',
@@ -667,49 +630,6 @@ export enum ContainerMetadatumOrderBy {
   PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
   PrimaryKeyDesc = 'PRIMARY_KEY_DESC'
 }
-
-/** Represents an update to a `ContainerMetadatum`. Fields that are set will be updated. */
-export type ContainerMetadatumPatch = {
-  architecture?: InputMaybe<Scalars['String']['input']>;
-  artifactId?: InputMaybe<Scalars['UUID']['input']>;
-  configDigest?: InputMaybe<Scalars['String']['input']>;
-  layerDigests?: InputMaybe<Scalars['JSON']['input']>;
-  os?: InputMaybe<Scalars['String']['input']>;
-  schemaVersion?: InputMaybe<Scalars['Int']['input']>;
-};
-
-/** All input for the create `ApiToken` mutation. */
-export type CreateApiTokenInput = {
-  /** The `ApiToken` to be created by this mutation. */
-  apiToken: ApiTokenInput;
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** The output of our create `ApiToken` mutation. */
-export type CreateApiTokenPayload = {
-  __typename?: 'CreateApiTokenPayload';
-  /** The `ApiToken` that was created by this mutation. */
-  apiToken?: Maybe<ApiToken>;
-  /** An edge for our `ApiToken`. May be used by Relay 1. */
-  apiTokenEdge?: Maybe<ApiTokenEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `ApiToken` mutation. */
-export type CreateApiTokenPayloadApiTokenEdgeArgs = {
-  orderBy?: Array<ApiTokenOrderBy>;
-};
 
 /** All input for the create `Artifact` mutation. */
 export type CreateArtifactInput = {
@@ -742,138 +662,6 @@ export type CreateArtifactPayload = {
 /** The output of our create `Artifact` mutation. */
 export type CreateArtifactPayloadArtifactEdgeArgs = {
   orderBy?: Array<ArtifactOrderBy>;
-};
-
-/** All input for the create `CargoMetadatum` mutation. */
-export type CreateCargoMetadatumInput = {
-  /** The `CargoMetadatum` to be created by this mutation. */
-  cargoMetadatum: CargoMetadatumInput;
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** The output of our create `CargoMetadatum` mutation. */
-export type CreateCargoMetadatumPayload = {
-  __typename?: 'CreateCargoMetadatumPayload';
-  /** The `CargoMetadatum` that was created by this mutation. */
-  cargoMetadatum?: Maybe<CargoMetadatum>;
-  /** An edge for our `CargoMetadatum`. May be used by Relay 1. */
-  cargoMetadatumEdge?: Maybe<CargoMetadatumEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `CargoMetadatum` mutation. */
-export type CreateCargoMetadatumPayloadCargoMetadatumEdgeArgs = {
-  orderBy?: Array<CargoMetadatumOrderBy>;
-};
-
-/** All input for the create `ContainerMetadatum` mutation. */
-export type CreateContainerMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `ContainerMetadatum` to be created by this mutation. */
-  containerMetadatum: ContainerMetadatumInput;
-};
-
-/** The output of our create `ContainerMetadatum` mutation. */
-export type CreateContainerMetadatumPayload = {
-  __typename?: 'CreateContainerMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ContainerMetadatum` that was created by this mutation. */
-  containerMetadatum?: Maybe<ContainerMetadatum>;
-  /** An edge for our `ContainerMetadatum`. May be used by Relay 1. */
-  containerMetadatumEdge?: Maybe<ContainerMetadatumEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `ContainerMetadatum` mutation. */
-export type CreateContainerMetadatumPayloadContainerMetadatumEdgeArgs = {
-  orderBy?: Array<ContainerMetadatumOrderBy>;
-};
-
-/** All input for the create `FederatedSkillCache` mutation. */
-export type CreateFederatedSkillCacheInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `FederatedSkillCache` to be created by this mutation. */
-  federatedSkillCache: FederatedSkillCacheInput;
-};
-
-/** The output of our create `FederatedSkillCache` mutation. */
-export type CreateFederatedSkillCachePayload = {
-  __typename?: 'CreateFederatedSkillCachePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `FederatedSkillCache` that was created by this mutation. */
-  federatedSkillCache?: Maybe<FederatedSkillCache>;
-  /** An edge for our `FederatedSkillCache`. May be used by Relay 1. */
-  federatedSkillCacheEdge?: Maybe<FederatedSkillCacheEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `FederatedSkillCache` mutation. */
-export type CreateFederatedSkillCachePayloadFederatedSkillCacheEdgeArgs = {
-  orderBy?: Array<FederatedSkillCacheOrderBy>;
-};
-
-/** All input for the create `FederatedSource` mutation. */
-export type CreateFederatedSourceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `FederatedSource` to be created by this mutation. */
-  federatedSource: FederatedSourceInput;
-};
-
-/** The output of our create `FederatedSource` mutation. */
-export type CreateFederatedSourcePayload = {
-  __typename?: 'CreateFederatedSourcePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `FederatedSource` that was created by this mutation. */
-  federatedSource?: Maybe<FederatedSource>;
-  /** An edge for our `FederatedSource`. May be used by Relay 1. */
-  federatedSourceEdge?: Maybe<FederatedSourceEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `FederatedSource` mutation. */
-export type CreateFederatedSourcePayloadFederatedSourceEdgeArgs = {
-  orderBy?: Array<FederatedSourceOrderBy>;
 };
 
 /** All input for the create `Namespace` mutation. */
@@ -909,138 +697,6 @@ export type CreateNamespacePayloadNamespaceEdgeArgs = {
   orderBy?: Array<NamespaceOrderBy>;
 };
 
-/** All input for the create `NpmDistTag` mutation. */
-export type CreateNpmDistTagInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `NpmDistTag` to be created by this mutation. */
-  npmDistTag: NpmDistTagInput;
-};
-
-/** The output of our create `NpmDistTag` mutation. */
-export type CreateNpmDistTagPayload = {
-  __typename?: 'CreateNpmDistTagPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `NpmDistTag` that was created by this mutation. */
-  npmDistTag?: Maybe<NpmDistTag>;
-  /** An edge for our `NpmDistTag`. May be used by Relay 1. */
-  npmDistTagEdge?: Maybe<NpmDistTagEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `NpmDistTag` mutation. */
-export type CreateNpmDistTagPayloadNpmDistTagEdgeArgs = {
-  orderBy?: Array<NpmDistTagOrderBy>;
-};
-
-/** All input for the create `NpmMetadatum` mutation. */
-export type CreateNpmMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `NpmMetadatum` to be created by this mutation. */
-  npmMetadatum: NpmMetadatumInput;
-};
-
-/** The output of our create `NpmMetadatum` mutation. */
-export type CreateNpmMetadatumPayload = {
-  __typename?: 'CreateNpmMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `NpmMetadatum` that was created by this mutation. */
-  npmMetadatum?: Maybe<NpmMetadatum>;
-  /** An edge for our `NpmMetadatum`. May be used by Relay 1. */
-  npmMetadatumEdge?: Maybe<NpmMetadatumEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `NpmMetadatum` mutation. */
-export type CreateNpmMetadatumPayloadNpmMetadatumEdgeArgs = {
-  orderBy?: Array<NpmMetadatumOrderBy>;
-};
-
-/** All input for the create `OidcIssuer` mutation. */
-export type CreateOidcIssuerInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `OidcIssuer` to be created by this mutation. */
-  oidcIssuer: OidcIssuerInput;
-};
-
-/** The output of our create `OidcIssuer` mutation. */
-export type CreateOidcIssuerPayload = {
-  __typename?: 'CreateOidcIssuerPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `OidcIssuer` that was created by this mutation. */
-  oidcIssuer?: Maybe<OidcIssuer>;
-  /** An edge for our `OidcIssuer`. May be used by Relay 1. */
-  oidcIssuerEdge?: Maybe<OidcIssuerEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `OidcIssuer` mutation. */
-export type CreateOidcIssuerPayloadOidcIssuerEdgeArgs = {
-  orderBy?: Array<OidcIssuerOrderBy>;
-};
-
-/** All input for the create `Plugin` mutation. */
-export type CreatePluginInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `Plugin` to be created by this mutation. */
-  plugin: PluginInput;
-};
-
-/** The output of our create `Plugin` mutation. */
-export type CreatePluginPayload = {
-  __typename?: 'CreatePluginPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `Plugin` that was created by this mutation. */
-  plugin?: Maybe<Plugin>;
-  /** An edge for our `Plugin`. May be used by Relay 1. */
-  pluginEdge?: Maybe<PluginEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our create `Plugin` mutation. */
-export type CreatePluginPayloadPluginEdgeArgs = {
-  orderBy?: Array<PluginOrderBy>;
-};
-
 /** All input for the create `Repository` mutation. */
 export type CreateRepositoryInput = {
   /**
@@ -1074,72 +730,6 @@ export type CreateRepositoryPayloadRepositoryEdgeArgs = {
   orderBy?: Array<RepositoryOrderBy>;
 };
 
-/** All input for the create `ScanResult` mutation. */
-export type CreateScanResultInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `ScanResult` to be created by this mutation. */
-  scanResult: ScanResultInput;
-};
-
-/** The output of our create `ScanResult` mutation. */
-export type CreateScanResultPayload = {
-  __typename?: 'CreateScanResultPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `ScanResult` that was created by this mutation. */
-  scanResult?: Maybe<ScanResult>;
-  /** An edge for our `ScanResult`. May be used by Relay 1. */
-  scanResultEdge?: Maybe<ScanResultEdge>;
-};
-
-
-/** The output of our create `ScanResult` mutation. */
-export type CreateScanResultPayloadScanResultEdgeArgs = {
-  orderBy?: Array<ScanResultOrderBy>;
-};
-
-/** All input for the create `SchemaMetadatum` mutation. */
-export type CreateSchemaMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `SchemaMetadatum` to be created by this mutation. */
-  schemaMetadatum: SchemaMetadatumInput;
-};
-
-/** The output of our create `SchemaMetadatum` mutation. */
-export type CreateSchemaMetadatumPayload = {
-  __typename?: 'CreateSchemaMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `SchemaMetadatum` that was created by this mutation. */
-  schemaMetadatum?: Maybe<SchemaMetadatum>;
-  /** An edge for our `SchemaMetadatum`. May be used by Relay 1. */
-  schemaMetadatumEdge?: Maybe<SchemaMetadatumEdge>;
-};
-
-
-/** The output of our create `SchemaMetadatum` mutation. */
-export type CreateSchemaMetadatumPayloadSchemaMetadatumEdgeArgs = {
-  orderBy?: Array<SchemaMetadatumOrderBy>;
-};
-
 /** All input for the create `Tag` mutation. */
 export type CreateTagInput = {
   /**
@@ -1171,175 +761,6 @@ export type CreateTagPayload = {
 /** The output of our create `Tag` mutation. */
 export type CreateTagPayloadTagEdgeArgs = {
   orderBy?: Array<TagOrderBy>;
-};
-
-/** All input for the create `TrustedPublisher` mutation. */
-export type CreateTrustedPublisherInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `TrustedPublisher` to be created by this mutation. */
-  trustedPublisher: TrustedPublisherInput;
-};
-
-/** The output of our create `TrustedPublisher` mutation. */
-export type CreateTrustedPublisherPayload = {
-  __typename?: 'CreateTrustedPublisherPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `TrustedPublisher` that was created by this mutation. */
-  trustedPublisher?: Maybe<TrustedPublisher>;
-  /** An edge for our `TrustedPublisher`. May be used by Relay 1. */
-  trustedPublisherEdge?: Maybe<TrustedPublisherEdge>;
-};
-
-
-/** The output of our create `TrustedPublisher` mutation. */
-export type CreateTrustedPublisherPayloadTrustedPublisherEdgeArgs = {
-  orderBy?: Array<TrustedPublisherOrderBy>;
-};
-
-/** All input for the create `UploadSession` mutation. */
-export type CreateUploadSessionInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `UploadSession` to be created by this mutation. */
-  uploadSession: UploadSessionInput;
-};
-
-/** The output of our create `UploadSession` mutation. */
-export type CreateUploadSessionPayload = {
-  __typename?: 'CreateUploadSessionPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `UploadSession` that was created by this mutation. */
-  uploadSession?: Maybe<UploadSession>;
-  /** An edge for our `UploadSession`. May be used by Relay 1. */
-  uploadSessionEdge?: Maybe<UploadSessionEdge>;
-};
-
-
-/** The output of our create `UploadSession` mutation. */
-export type CreateUploadSessionPayloadUploadSessionEdgeArgs = {
-  orderBy?: Array<UploadSessionOrderBy>;
-};
-
-/** All input for the create `WasmMetadatum` mutation. */
-export type CreateWasmMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The `WasmMetadatum` to be created by this mutation. */
-  wasmMetadatum: WasmMetadatumInput;
-};
-
-/** The output of our create `WasmMetadatum` mutation. */
-export type CreateWasmMetadatumPayload = {
-  __typename?: 'CreateWasmMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `WasmMetadatum` that was created by this mutation. */
-  wasmMetadatum?: Maybe<WasmMetadatum>;
-  /** An edge for our `WasmMetadatum`. May be used by Relay 1. */
-  wasmMetadatumEdge?: Maybe<WasmMetadatumEdge>;
-};
-
-
-/** The output of our create `WasmMetadatum` mutation. */
-export type CreateWasmMetadatumPayloadWasmMetadatumEdgeArgs = {
-  orderBy?: Array<WasmMetadatumOrderBy>;
-};
-
-/** A filter to be used against Datetime fields. All fields are combined with a logical ‘and.’ */
-export type DatetimeFilter = {
-  /** Not equal to the specified value, treating null like an ordinary value. */
-  distinctFrom?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Equal to the specified value. */
-  equalTo?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Greater than the specified value. */
-  greaterThan?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Greater than or equal to the specified value. */
-  greaterThanOrEqualTo?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Included in the specified list. */
-  in?: InputMaybe<Array<Scalars['Datetime']['input']>>;
-  /** Is null (if `true` is specified) or is not null (if `false` is specified). */
-  isNull?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Less than the specified value. */
-  lessThan?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Less than or equal to the specified value. */
-  lessThanOrEqualTo?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Equal to the specified value, treating null like an ordinary value. */
-  notDistinctFrom?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Not equal to the specified value. */
-  notEqualTo?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Not included in the specified list. */
-  notIn?: InputMaybe<Array<Scalars['Datetime']['input']>>;
-};
-
-/** All input for the `deleteApiTokenById` mutation. */
-export type DeleteApiTokenByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ApiToken` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteApiToken` mutation. */
-export type DeleteApiTokenInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `ApiToken` mutation. */
-export type DeleteApiTokenPayload = {
-  __typename?: 'DeleteApiTokenPayload';
-  /** The `ApiToken` that was deleted by this mutation. */
-  apiToken?: Maybe<ApiToken>;
-  /** An edge for our `ApiToken`. May be used by Relay 1. */
-  apiTokenEdge?: Maybe<ApiTokenEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedApiTokenId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `ApiToken` mutation. */
-export type DeleteApiTokenPayloadApiTokenEdgeArgs = {
-  orderBy?: Array<ApiTokenOrderBy>;
 };
 
 /** All input for the `deleteArtifactById` mutation. */
@@ -1384,192 +805,6 @@ export type DeleteArtifactPayload = {
 /** The output of our delete `Artifact` mutation. */
 export type DeleteArtifactPayloadArtifactEdgeArgs = {
   orderBy?: Array<ArtifactOrderBy>;
-};
-
-/** All input for the `deleteCargoMetadatumById` mutation. */
-export type DeleteCargoMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `CargoMetadatum` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteCargoMetadatum` mutation. */
-export type DeleteCargoMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `CargoMetadatum` mutation. */
-export type DeleteCargoMetadatumPayload = {
-  __typename?: 'DeleteCargoMetadatumPayload';
-  /** The `CargoMetadatum` that was deleted by this mutation. */
-  cargoMetadatum?: Maybe<CargoMetadatum>;
-  /** An edge for our `CargoMetadatum`. May be used by Relay 1. */
-  cargoMetadatumEdge?: Maybe<CargoMetadatumEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedCargoMetadatumId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `CargoMetadatum` mutation. */
-export type DeleteCargoMetadatumPayloadCargoMetadatumEdgeArgs = {
-  orderBy?: Array<CargoMetadatumOrderBy>;
-};
-
-/** All input for the `deleteContainerMetadatumById` mutation. */
-export type DeleteContainerMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ContainerMetadatum` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteContainerMetadatum` mutation. */
-export type DeleteContainerMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** The output of our delete `ContainerMetadatum` mutation. */
-export type DeleteContainerMetadatumPayload = {
-  __typename?: 'DeleteContainerMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ContainerMetadatum` that was deleted by this mutation. */
-  containerMetadatum?: Maybe<ContainerMetadatum>;
-  /** An edge for our `ContainerMetadatum`. May be used by Relay 1. */
-  containerMetadatumEdge?: Maybe<ContainerMetadatumEdge>;
-  deletedContainerMetadatumId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `ContainerMetadatum` mutation. */
-export type DeleteContainerMetadatumPayloadContainerMetadatumEdgeArgs = {
-  orderBy?: Array<ContainerMetadatumOrderBy>;
-};
-
-/** All input for the `deleteFederatedSkillCacheById` mutation. */
-export type DeleteFederatedSkillCacheByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `FederatedSkillCache` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteFederatedSkillCache` mutation. */
-export type DeleteFederatedSkillCacheInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `FederatedSkillCache` mutation. */
-export type DeleteFederatedSkillCachePayload = {
-  __typename?: 'DeleteFederatedSkillCachePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedFederatedSkillCacheId?: Maybe<Scalars['ID']['output']>;
-  /** The `FederatedSkillCache` that was deleted by this mutation. */
-  federatedSkillCache?: Maybe<FederatedSkillCache>;
-  /** An edge for our `FederatedSkillCache`. May be used by Relay 1. */
-  federatedSkillCacheEdge?: Maybe<FederatedSkillCacheEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `FederatedSkillCache` mutation. */
-export type DeleteFederatedSkillCachePayloadFederatedSkillCacheEdgeArgs = {
-  orderBy?: Array<FederatedSkillCacheOrderBy>;
-};
-
-/** All input for the `deleteFederatedSourceById` mutation. */
-export type DeleteFederatedSourceByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `FederatedSource` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteFederatedSourceByNamespace` mutation. */
-export type DeleteFederatedSourceByNamespaceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  namespace: Scalars['String']['input'];
-};
-
-/** All input for the `deleteFederatedSource` mutation. */
-export type DeleteFederatedSourceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `FederatedSource` mutation. */
-export type DeleteFederatedSourcePayload = {
-  __typename?: 'DeleteFederatedSourcePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedFederatedSourceId?: Maybe<Scalars['ID']['output']>;
-  /** The `FederatedSource` that was deleted by this mutation. */
-  federatedSource?: Maybe<FederatedSource>;
-  /** An edge for our `FederatedSource`. May be used by Relay 1. */
-  federatedSourceEdge?: Maybe<FederatedSourceEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `FederatedSource` mutation. */
-export type DeleteFederatedSourcePayloadFederatedSourceEdgeArgs = {
-  orderBy?: Array<FederatedSourceOrderBy>;
 };
 
 /** All input for the `deleteNamespaceById` mutation. */
@@ -1626,202 +861,6 @@ export type DeleteNamespacePayloadNamespaceEdgeArgs = {
   orderBy?: Array<NamespaceOrderBy>;
 };
 
-/** All input for the `deleteNpmDistTagById` mutation. */
-export type DeleteNpmDistTagByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `NpmDistTag` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteNpmDistTag` mutation. */
-export type DeleteNpmDistTagInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `NpmDistTag` mutation. */
-export type DeleteNpmDistTagPayload = {
-  __typename?: 'DeleteNpmDistTagPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedNpmDistTagId?: Maybe<Scalars['ID']['output']>;
-  /** The `NpmDistTag` that was deleted by this mutation. */
-  npmDistTag?: Maybe<NpmDistTag>;
-  /** An edge for our `NpmDistTag`. May be used by Relay 1. */
-  npmDistTagEdge?: Maybe<NpmDistTagEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `NpmDistTag` mutation. */
-export type DeleteNpmDistTagPayloadNpmDistTagEdgeArgs = {
-  orderBy?: Array<NpmDistTagOrderBy>;
-};
-
-/** All input for the `deleteNpmMetadatumById` mutation. */
-export type DeleteNpmMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `NpmMetadatum` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteNpmMetadatum` mutation. */
-export type DeleteNpmMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `NpmMetadatum` mutation. */
-export type DeleteNpmMetadatumPayload = {
-  __typename?: 'DeleteNpmMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedNpmMetadatumId?: Maybe<Scalars['ID']['output']>;
-  /** The `NpmMetadatum` that was deleted by this mutation. */
-  npmMetadatum?: Maybe<NpmMetadatum>;
-  /** An edge for our `NpmMetadatum`. May be used by Relay 1. */
-  npmMetadatumEdge?: Maybe<NpmMetadatumEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `NpmMetadatum` mutation. */
-export type DeleteNpmMetadatumPayloadNpmMetadatumEdgeArgs = {
-  orderBy?: Array<NpmMetadatumOrderBy>;
-};
-
-/** All input for the `deleteOidcIssuerById` mutation. */
-export type DeleteOidcIssuerByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `OidcIssuer` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteOidcIssuerByIssuer` mutation. */
-export type DeleteOidcIssuerByIssuerInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  issuer: Scalars['String']['input'];
-};
-
-/** All input for the `deleteOidcIssuer` mutation. */
-export type DeleteOidcIssuerInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `OidcIssuer` mutation. */
-export type DeleteOidcIssuerPayload = {
-  __typename?: 'DeleteOidcIssuerPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedOidcIssuerId?: Maybe<Scalars['ID']['output']>;
-  /** The `OidcIssuer` that was deleted by this mutation. */
-  oidcIssuer?: Maybe<OidcIssuer>;
-  /** An edge for our `OidcIssuer`. May be used by Relay 1. */
-  oidcIssuerEdge?: Maybe<OidcIssuerEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `OidcIssuer` mutation. */
-export type DeleteOidcIssuerPayloadOidcIssuerEdgeArgs = {
-  orderBy?: Array<OidcIssuerOrderBy>;
-};
-
-/** All input for the `deletePluginById` mutation. */
-export type DeletePluginByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Plugin` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deletePluginByName` mutation. */
-export type DeletePluginByNameInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  name: Scalars['String']['input'];
-};
-
-/** All input for the `deletePlugin` mutation. */
-export type DeletePluginInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `Plugin` mutation. */
-export type DeletePluginPayload = {
-  __typename?: 'DeletePluginPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedPluginId?: Maybe<Scalars['ID']['output']>;
-  /** The `Plugin` that was deleted by this mutation. */
-  plugin?: Maybe<Plugin>;
-  /** An edge for our `Plugin`. May be used by Relay 1. */
-  pluginEdge?: Maybe<PluginEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our delete `Plugin` mutation. */
-export type DeletePluginPayloadPluginEdgeArgs = {
-  orderBy?: Array<PluginOrderBy>;
-};
-
 /** All input for the `deleteRepositoryById` mutation. */
 export type DeleteRepositoryByIdInput = {
   /**
@@ -1864,94 +903,6 @@ export type DeleteRepositoryPayload = {
 /** The output of our delete `Repository` mutation. */
 export type DeleteRepositoryPayloadRepositoryEdgeArgs = {
   orderBy?: Array<RepositoryOrderBy>;
-};
-
-/** All input for the `deleteScanResultById` mutation. */
-export type DeleteScanResultByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ScanResult` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteScanResult` mutation. */
-export type DeleteScanResultInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `ScanResult` mutation. */
-export type DeleteScanResultPayload = {
-  __typename?: 'DeleteScanResultPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedScanResultId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `ScanResult` that was deleted by this mutation. */
-  scanResult?: Maybe<ScanResult>;
-  /** An edge for our `ScanResult`. May be used by Relay 1. */
-  scanResultEdge?: Maybe<ScanResultEdge>;
-};
-
-
-/** The output of our delete `ScanResult` mutation. */
-export type DeleteScanResultPayloadScanResultEdgeArgs = {
-  orderBy?: Array<ScanResultOrderBy>;
-};
-
-/** All input for the `deleteSchemaMetadatumById` mutation. */
-export type DeleteSchemaMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `SchemaMetadatum` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteSchemaMetadatum` mutation. */
-export type DeleteSchemaMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** The output of our delete `SchemaMetadatum` mutation. */
-export type DeleteSchemaMetadatumPayload = {
-  __typename?: 'DeleteSchemaMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedSchemaMetadatumId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `SchemaMetadatum` that was deleted by this mutation. */
-  schemaMetadatum?: Maybe<SchemaMetadatum>;
-  /** An edge for our `SchemaMetadatum`. May be used by Relay 1. */
-  schemaMetadatumEdge?: Maybe<SchemaMetadatumEdge>;
-};
-
-
-/** The output of our delete `SchemaMetadatum` mutation. */
-export type DeleteSchemaMetadatumPayloadSchemaMetadatumEdgeArgs = {
-  orderBy?: Array<SchemaMetadatumOrderBy>;
 };
 
 /** All input for the `deleteTagById` mutation. */
@@ -1998,615 +949,53 @@ export type DeleteTagPayloadTagEdgeArgs = {
   orderBy?: Array<TagOrderBy>;
 };
 
-/** All input for the `deleteTrustedPublisherById` mutation. */
-export type DeleteTrustedPublisherByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `TrustedPublisher` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteTrustedPublisher` mutation. */
-export type DeleteTrustedPublisherInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `TrustedPublisher` mutation. */
-export type DeleteTrustedPublisherPayload = {
-  __typename?: 'DeleteTrustedPublisherPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedTrustedPublisherId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `TrustedPublisher` that was deleted by this mutation. */
-  trustedPublisher?: Maybe<TrustedPublisher>;
-  /** An edge for our `TrustedPublisher`. May be used by Relay 1. */
-  trustedPublisherEdge?: Maybe<TrustedPublisherEdge>;
-};
-
-
-/** The output of our delete `TrustedPublisher` mutation. */
-export type DeleteTrustedPublisherPayloadTrustedPublisherEdgeArgs = {
-  orderBy?: Array<TrustedPublisherOrderBy>;
-};
-
-/** All input for the `deleteUploadSessionById` mutation. */
-export type DeleteUploadSessionByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `UploadSession` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteUploadSession` mutation. */
-export type DeleteUploadSessionInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our delete `UploadSession` mutation. */
-export type DeleteUploadSessionPayload = {
-  __typename?: 'DeleteUploadSessionPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedUploadSessionId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `UploadSession` that was deleted by this mutation. */
-  uploadSession?: Maybe<UploadSession>;
-  /** An edge for our `UploadSession`. May be used by Relay 1. */
-  uploadSessionEdge?: Maybe<UploadSessionEdge>;
-};
-
-
-/** The output of our delete `UploadSession` mutation. */
-export type DeleteUploadSessionPayloadUploadSessionEdgeArgs = {
-  orderBy?: Array<UploadSessionOrderBy>;
-};
-
-/** All input for the `deleteWasmMetadatumById` mutation. */
-export type DeleteWasmMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `WasmMetadatum` to be deleted. */
-  id: Scalars['ID']['input'];
-};
-
-/** All input for the `deleteWasmMetadatum` mutation. */
-export type DeleteWasmMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** The output of our delete `WasmMetadatum` mutation. */
-export type DeleteWasmMetadatumPayload = {
-  __typename?: 'DeleteWasmMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  deletedWasmMetadatumId?: Maybe<Scalars['ID']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `WasmMetadatum` that was deleted by this mutation. */
-  wasmMetadatum?: Maybe<WasmMetadatum>;
-  /** An edge for our `WasmMetadatum`. May be used by Relay 1. */
-  wasmMetadatumEdge?: Maybe<WasmMetadatumEdge>;
-};
-
-
-/** The output of our delete `WasmMetadatum` mutation. */
-export type DeleteWasmMetadatumPayloadWasmMetadatumEdgeArgs = {
-  orderBy?: Array<WasmMetadatumOrderBy>;
-};
-
-export type FederatedSkillCache = Node & {
-  __typename?: 'FederatedSkillCache';
-  content?: Maybe<Scalars['String']['output']>;
-  contentDigest?: Maybe<Scalars['String']['output']>;
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  expiresAt?: Maybe<Scalars['Datetime']['output']>;
-  fetchedAt?: Maybe<Scalars['Datetime']['output']>;
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  id: Scalars['ID']['output'];
-  rowId: Scalars['UUID']['output'];
-  slug: Scalars['String']['output'];
-  /** Reads a single `FederatedSource` that is related to this `FederatedSkillCache`. */
-  source?: Maybe<FederatedSource>;
-  sourceId: Scalars['UUID']['output'];
-  upstreamMeta?: Maybe<Scalars['JSON']['output']>;
-  vetReason?: Maybe<Scalars['String']['output']>;
-  vetStatus: Scalars['String']['output'];
-  vettedAt?: Maybe<Scalars['Datetime']['output']>;
-  vettedBy?: Maybe<Scalars['String']['output']>;
-};
-
-/**
- * A condition to be used against `FederatedSkillCache` object types. All fields
- * are tested for equality and combined with a logical ‘and.’
- */
-export type FederatedSkillCacheCondition = {
-  /** Checks for equality with the object’s `expiresAt` field. */
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `rowId` field. */
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `slug` field. */
-  slug?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `sourceId` field. */
-  sourceId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `vetStatus` field. */
-  vetStatus?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** A connection to a list of `FederatedSkillCache` values. */
-export type FederatedSkillCacheConnection = {
-  __typename?: 'FederatedSkillCacheConnection';
-  /** A list of edges which contains the `FederatedSkillCache` and cursor to aid in pagination. */
-  edges: Array<Maybe<FederatedSkillCacheEdge>>;
-  /** A list of `FederatedSkillCache` objects. */
-  nodes: Array<Maybe<FederatedSkillCache>>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `FederatedSkillCache` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `FederatedSkillCache` edge in the connection. */
-export type FederatedSkillCacheEdge = {
-  __typename?: 'FederatedSkillCacheEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `FederatedSkillCache` at the end of the edge. */
-  node?: Maybe<FederatedSkillCache>;
-};
-
-/** A filter to be used against `FederatedSkillCache` object types. All fields are combined with a logical ‘and.’ */
-export type FederatedSkillCacheFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<FederatedSkillCacheFilter>>;
-  /** Filter by the object’s `expiresAt` field. */
-  expiresAt?: InputMaybe<DatetimeFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<FederatedSkillCacheFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<FederatedSkillCacheFilter>>;
-  /** Filter by the object’s `rowId` field. */
-  rowId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `slug` field. */
-  slug?: InputMaybe<StringFilter>;
-  /** Filter by the object’s `source` relation. */
-  source?: InputMaybe<FederatedSourceFilter>;
-  /** Filter by the object’s `sourceId` field. */
-  sourceId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `vetStatus` field. */
-  vetStatus?: InputMaybe<StringFilter>;
-};
-
-/** An input for mutations affecting `FederatedSkillCache` */
-export type FederatedSkillCacheInput = {
-  content?: InputMaybe<Scalars['String']['input']>;
-  contentDigest?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  fetchedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  slug: Scalars['String']['input'];
-  sourceId: Scalars['UUID']['input'];
-  upstreamMeta?: InputMaybe<Scalars['JSON']['input']>;
-  vetReason?: InputMaybe<Scalars['String']['input']>;
-  vetStatus?: InputMaybe<Scalars['String']['input']>;
-  vettedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  vettedBy?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** Methods to use when ordering `FederatedSkillCache`. */
-export enum FederatedSkillCacheOrderBy {
-  ExpiresAtAsc = 'EXPIRES_AT_ASC',
-  ExpiresAtDesc = 'EXPIRES_AT_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  RowIdAsc = 'ROW_ID_ASC',
-  RowIdDesc = 'ROW_ID_DESC',
-  SlugAsc = 'SLUG_ASC',
-  SlugDesc = 'SLUG_DESC',
-  SourceIdAsc = 'SOURCE_ID_ASC',
-  SourceIdDesc = 'SOURCE_ID_DESC',
-  VetStatusAsc = 'VET_STATUS_ASC',
-  VetStatusDesc = 'VET_STATUS_DESC'
-}
-
-/** Represents an update to a `FederatedSkillCache`. Fields that are set will be updated. */
-export type FederatedSkillCachePatch = {
-  content?: InputMaybe<Scalars['String']['input']>;
-  contentDigest?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  fetchedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  slug?: InputMaybe<Scalars['String']['input']>;
-  sourceId?: InputMaybe<Scalars['UUID']['input']>;
-  upstreamMeta?: InputMaybe<Scalars['JSON']['input']>;
-  vetReason?: InputMaybe<Scalars['String']['input']>;
-  vetStatus?: InputMaybe<Scalars['String']['input']>;
-  vettedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  vettedBy?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type FederatedSource = Node & {
-  __typename?: 'FederatedSource';
-  cacheTtlSeconds: Scalars['Int']['output'];
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  enabled: Scalars['Boolean']['output'];
-  /** Reads and enables pagination through a set of `FederatedSkillCache`. */
-  federatedSkillCachesBySourceId: FederatedSkillCacheConnection;
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  id: Scalars['ID']['output'];
-  namespace: Scalars['String']['output'];
-  rateLimitRpm: Scalars['Int']['output'];
-  requireVetting: Scalars['Boolean']['output'];
-  rowId: Scalars['UUID']['output'];
-  tagListCacheTtlSeconds: Scalars['Int']['output'];
-  updatedAt?: Maybe<Scalars['Datetime']['output']>;
-  upstreamBaseUrl: Scalars['String']['output'];
-  upstreamType: Scalars['String']['output'];
-};
-
-
-export type FederatedSourceFederatedSkillCachesBySourceIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FederatedSkillCacheCondition>;
-  filter?: InputMaybe<FederatedSkillCacheFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FederatedSkillCacheOrderBy>>;
-};
-
-/**
- * A condition to be used against `FederatedSource` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type FederatedSourceCondition = {
-  /** Checks for equality with the object’s `namespace` field. */
-  namespace?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `rowId` field. */
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `upstreamType` field. */
-  upstreamType?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** A connection to a list of `FederatedSource` values. */
-export type FederatedSourceConnection = {
-  __typename?: 'FederatedSourceConnection';
-  /** A list of edges which contains the `FederatedSource` and cursor to aid in pagination. */
-  edges: Array<Maybe<FederatedSourceEdge>>;
-  /** A list of `FederatedSource` objects. */
-  nodes: Array<Maybe<FederatedSource>>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `FederatedSource` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `FederatedSource` edge in the connection. */
-export type FederatedSourceEdge = {
-  __typename?: 'FederatedSourceEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `FederatedSource` at the end of the edge. */
-  node?: Maybe<FederatedSource>;
-};
-
-/** A filter to be used against `FederatedSource` object types. All fields are combined with a logical ‘and.’ */
-export type FederatedSourceFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<FederatedSourceFilter>>;
-  /** Filter by the object’s `federatedSkillCachesBySourceId` relation. */
-  federatedSkillCachesBySourceId?: InputMaybe<FederatedSourceToManyFederatedSkillCacheFilter>;
-  /** Some related `federatedSkillCachesBySourceId` exist. */
-  federatedSkillCachesBySourceIdExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `namespace` field. */
-  namespace?: InputMaybe<StringFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<FederatedSourceFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<FederatedSourceFilter>>;
-  /** Filter by the object’s `rowId` field. */
-  rowId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `upstreamType` field. */
-  upstreamType?: InputMaybe<StringFilter>;
-};
-
-/** An input for mutations affecting `FederatedSource` */
-export type FederatedSourceInput = {
-  cacheTtlSeconds?: InputMaybe<Scalars['Int']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  namespace: Scalars['String']['input'];
-  rateLimitRpm?: InputMaybe<Scalars['Int']['input']>;
-  requireVetting?: InputMaybe<Scalars['Boolean']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  tagListCacheTtlSeconds?: InputMaybe<Scalars['Int']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  upstreamBaseUrl: Scalars['String']['input'];
-  upstreamType: Scalars['String']['input'];
-};
-
-/** Methods to use when ordering `FederatedSource`. */
-export enum FederatedSourceOrderBy {
-  NamespaceAsc = 'NAMESPACE_ASC',
-  NamespaceDesc = 'NAMESPACE_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  RowIdAsc = 'ROW_ID_ASC',
-  RowIdDesc = 'ROW_ID_DESC',
-  UpstreamTypeAsc = 'UPSTREAM_TYPE_ASC',
-  UpstreamTypeDesc = 'UPSTREAM_TYPE_DESC'
-}
-
-/** Represents an update to a `FederatedSource`. Fields that are set will be updated. */
-export type FederatedSourcePatch = {
-  cacheTtlSeconds?: InputMaybe<Scalars['Int']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  namespace?: InputMaybe<Scalars['String']['input']>;
-  rateLimitRpm?: InputMaybe<Scalars['Int']['input']>;
-  requireVetting?: InputMaybe<Scalars['Boolean']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  tagListCacheTtlSeconds?: InputMaybe<Scalars['Int']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  upstreamBaseUrl?: InputMaybe<Scalars['String']['input']>;
-  upstreamType?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** A filter to be used against many `FederatedSkillCache` object types. All fields are combined with a logical ‘and.’ */
-export type FederatedSourceToManyFederatedSkillCacheFilter = {
-  /** Every related `FederatedSkillCache` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<FederatedSkillCacheFilter>;
-  /** No related `FederatedSkillCache` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<FederatedSkillCacheFilter>;
-  /** Some related `FederatedSkillCache` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<FederatedSkillCacheFilter>;
-};
-
 /** The root mutation type which contains root level fields which mutate data. */
 export type Mutation = {
   __typename?: 'Mutation';
-  /** Creates a single `ApiToken`. */
-  createApiToken?: Maybe<CreateApiTokenPayload>;
   /** Creates a single `Artifact`. */
   createArtifact?: Maybe<CreateArtifactPayload>;
-  /** Creates a single `CargoMetadatum`. */
-  createCargoMetadatum?: Maybe<CreateCargoMetadatumPayload>;
-  /** Creates a single `ContainerMetadatum`. */
-  createContainerMetadatum?: Maybe<CreateContainerMetadatumPayload>;
-  /** Creates a single `FederatedSkillCache`. */
-  createFederatedSkillCache?: Maybe<CreateFederatedSkillCachePayload>;
-  /** Creates a single `FederatedSource`. */
-  createFederatedSource?: Maybe<CreateFederatedSourcePayload>;
   /** Creates a single `Namespace`. */
   createNamespace?: Maybe<CreateNamespacePayload>;
-  /** Creates a single `NpmDistTag`. */
-  createNpmDistTag?: Maybe<CreateNpmDistTagPayload>;
-  /** Creates a single `NpmMetadatum`. */
-  createNpmMetadatum?: Maybe<CreateNpmMetadatumPayload>;
-  /** Creates a single `OidcIssuer`. */
-  createOidcIssuer?: Maybe<CreateOidcIssuerPayload>;
-  /** Creates a single `Plugin`. */
-  createPlugin?: Maybe<CreatePluginPayload>;
   /** Creates a single `Repository`. */
   createRepository?: Maybe<CreateRepositoryPayload>;
-  /** Creates a single `ScanResult`. */
-  createScanResult?: Maybe<CreateScanResultPayload>;
-  /** Creates a single `SchemaMetadatum`. */
-  createSchemaMetadatum?: Maybe<CreateSchemaMetadatumPayload>;
   /** Creates a single `Tag`. */
   createTag?: Maybe<CreateTagPayload>;
-  /** Creates a single `TrustedPublisher`. */
-  createTrustedPublisher?: Maybe<CreateTrustedPublisherPayload>;
-  /** Creates a single `UploadSession`. */
-  createUploadSession?: Maybe<CreateUploadSessionPayload>;
-  /** Creates a single `WasmMetadatum`. */
-  createWasmMetadatum?: Maybe<CreateWasmMetadatumPayload>;
-  /** Deletes a single `ApiToken` using a unique key. */
-  deleteApiToken?: Maybe<DeleteApiTokenPayload>;
-  /** Deletes a single `ApiToken` using its globally unique id. */
-  deleteApiTokenById?: Maybe<DeleteApiTokenPayload>;
   /** Deletes a single `Artifact` using a unique key. */
   deleteArtifact?: Maybe<DeleteArtifactPayload>;
   /** Deletes a single `Artifact` using its globally unique id. */
   deleteArtifactById?: Maybe<DeleteArtifactPayload>;
-  /** Deletes a single `CargoMetadatum` using a unique key. */
-  deleteCargoMetadatum?: Maybe<DeleteCargoMetadatumPayload>;
-  /** Deletes a single `CargoMetadatum` using its globally unique id. */
-  deleteCargoMetadatumById?: Maybe<DeleteCargoMetadatumPayload>;
-  /** Deletes a single `ContainerMetadatum` using a unique key. */
-  deleteContainerMetadatum?: Maybe<DeleteContainerMetadatumPayload>;
-  /** Deletes a single `ContainerMetadatum` using its globally unique id. */
-  deleteContainerMetadatumById?: Maybe<DeleteContainerMetadatumPayload>;
-  /** Deletes a single `FederatedSkillCache` using a unique key. */
-  deleteFederatedSkillCache?: Maybe<DeleteFederatedSkillCachePayload>;
-  /** Deletes a single `FederatedSkillCache` using its globally unique id. */
-  deleteFederatedSkillCacheById?: Maybe<DeleteFederatedSkillCachePayload>;
-  /** Deletes a single `FederatedSource` using a unique key. */
-  deleteFederatedSource?: Maybe<DeleteFederatedSourcePayload>;
-  /** Deletes a single `FederatedSource` using its globally unique id. */
-  deleteFederatedSourceById?: Maybe<DeleteFederatedSourcePayload>;
-  /** Deletes a single `FederatedSource` using a unique key. */
-  deleteFederatedSourceByNamespace?: Maybe<DeleteFederatedSourcePayload>;
   /** Deletes a single `Namespace` using a unique key. */
   deleteNamespace?: Maybe<DeleteNamespacePayload>;
   /** Deletes a single `Namespace` using its globally unique id. */
   deleteNamespaceById?: Maybe<DeleteNamespacePayload>;
   /** Deletes a single `Namespace` using a unique key. */
   deleteNamespaceByName?: Maybe<DeleteNamespacePayload>;
-  /** Deletes a single `NpmDistTag` using a unique key. */
-  deleteNpmDistTag?: Maybe<DeleteNpmDistTagPayload>;
-  /** Deletes a single `NpmDistTag` using its globally unique id. */
-  deleteNpmDistTagById?: Maybe<DeleteNpmDistTagPayload>;
-  /** Deletes a single `NpmMetadatum` using a unique key. */
-  deleteNpmMetadatum?: Maybe<DeleteNpmMetadatumPayload>;
-  /** Deletes a single `NpmMetadatum` using its globally unique id. */
-  deleteNpmMetadatumById?: Maybe<DeleteNpmMetadatumPayload>;
-  /** Deletes a single `OidcIssuer` using a unique key. */
-  deleteOidcIssuer?: Maybe<DeleteOidcIssuerPayload>;
-  /** Deletes a single `OidcIssuer` using its globally unique id. */
-  deleteOidcIssuerById?: Maybe<DeleteOidcIssuerPayload>;
-  /** Deletes a single `OidcIssuer` using a unique key. */
-  deleteOidcIssuerByIssuer?: Maybe<DeleteOidcIssuerPayload>;
-  /** Deletes a single `Plugin` using a unique key. */
-  deletePlugin?: Maybe<DeletePluginPayload>;
-  /** Deletes a single `Plugin` using its globally unique id. */
-  deletePluginById?: Maybe<DeletePluginPayload>;
-  /** Deletes a single `Plugin` using a unique key. */
-  deletePluginByName?: Maybe<DeletePluginPayload>;
   /** Deletes a single `Repository` using a unique key. */
   deleteRepository?: Maybe<DeleteRepositoryPayload>;
   /** Deletes a single `Repository` using its globally unique id. */
   deleteRepositoryById?: Maybe<DeleteRepositoryPayload>;
-  /** Deletes a single `ScanResult` using a unique key. */
-  deleteScanResult?: Maybe<DeleteScanResultPayload>;
-  /** Deletes a single `ScanResult` using its globally unique id. */
-  deleteScanResultById?: Maybe<DeleteScanResultPayload>;
-  /** Deletes a single `SchemaMetadatum` using a unique key. */
-  deleteSchemaMetadatum?: Maybe<DeleteSchemaMetadatumPayload>;
-  /** Deletes a single `SchemaMetadatum` using its globally unique id. */
-  deleteSchemaMetadatumById?: Maybe<DeleteSchemaMetadatumPayload>;
   /** Deletes a single `Tag` using a unique key. */
   deleteTag?: Maybe<DeleteTagPayload>;
   /** Deletes a single `Tag` using its globally unique id. */
   deleteTagById?: Maybe<DeleteTagPayload>;
-  /** Deletes a single `TrustedPublisher` using a unique key. */
-  deleteTrustedPublisher?: Maybe<DeleteTrustedPublisherPayload>;
-  /** Deletes a single `TrustedPublisher` using its globally unique id. */
-  deleteTrustedPublisherById?: Maybe<DeleteTrustedPublisherPayload>;
-  /** Deletes a single `UploadSession` using a unique key. */
-  deleteUploadSession?: Maybe<DeleteUploadSessionPayload>;
-  /** Deletes a single `UploadSession` using its globally unique id. */
-  deleteUploadSessionById?: Maybe<DeleteUploadSessionPayload>;
-  /** Deletes a single `WasmMetadatum` using a unique key. */
-  deleteWasmMetadatum?: Maybe<DeleteWasmMetadatumPayload>;
-  /** Deletes a single `WasmMetadatum` using its globally unique id. */
-  deleteWasmMetadatumById?: Maybe<DeleteWasmMetadatumPayload>;
-  /** Updates a single `ApiToken` using a unique key and a patch. */
-  updateApiToken?: Maybe<UpdateApiTokenPayload>;
-  /** Updates a single `ApiToken` using its globally unique id and a patch. */
-  updateApiTokenById?: Maybe<UpdateApiTokenPayload>;
   /** Updates a single `Artifact` using a unique key and a patch. */
   updateArtifact?: Maybe<UpdateArtifactPayload>;
   /** Updates a single `Artifact` using its globally unique id and a patch. */
   updateArtifactById?: Maybe<UpdateArtifactPayload>;
-  /** Updates a single `CargoMetadatum` using a unique key and a patch. */
-  updateCargoMetadatum?: Maybe<UpdateCargoMetadatumPayload>;
-  /** Updates a single `CargoMetadatum` using its globally unique id and a patch. */
-  updateCargoMetadatumById?: Maybe<UpdateCargoMetadatumPayload>;
-  /** Updates a single `ContainerMetadatum` using a unique key and a patch. */
-  updateContainerMetadatum?: Maybe<UpdateContainerMetadatumPayload>;
-  /** Updates a single `ContainerMetadatum` using its globally unique id and a patch. */
-  updateContainerMetadatumById?: Maybe<UpdateContainerMetadatumPayload>;
-  /** Updates a single `FederatedSkillCache` using a unique key and a patch. */
-  updateFederatedSkillCache?: Maybe<UpdateFederatedSkillCachePayload>;
-  /** Updates a single `FederatedSkillCache` using its globally unique id and a patch. */
-  updateFederatedSkillCacheById?: Maybe<UpdateFederatedSkillCachePayload>;
-  /** Updates a single `FederatedSource` using a unique key and a patch. */
-  updateFederatedSource?: Maybe<UpdateFederatedSourcePayload>;
-  /** Updates a single `FederatedSource` using its globally unique id and a patch. */
-  updateFederatedSourceById?: Maybe<UpdateFederatedSourcePayload>;
-  /** Updates a single `FederatedSource` using a unique key and a patch. */
-  updateFederatedSourceByNamespace?: Maybe<UpdateFederatedSourcePayload>;
   /** Updates a single `Namespace` using a unique key and a patch. */
   updateNamespace?: Maybe<UpdateNamespacePayload>;
   /** Updates a single `Namespace` using its globally unique id and a patch. */
   updateNamespaceById?: Maybe<UpdateNamespacePayload>;
   /** Updates a single `Namespace` using a unique key and a patch. */
   updateNamespaceByName?: Maybe<UpdateNamespacePayload>;
-  /** Updates a single `NpmDistTag` using a unique key and a patch. */
-  updateNpmDistTag?: Maybe<UpdateNpmDistTagPayload>;
-  /** Updates a single `NpmDistTag` using its globally unique id and a patch. */
-  updateNpmDistTagById?: Maybe<UpdateNpmDistTagPayload>;
-  /** Updates a single `NpmMetadatum` using a unique key and a patch. */
-  updateNpmMetadatum?: Maybe<UpdateNpmMetadatumPayload>;
-  /** Updates a single `NpmMetadatum` using its globally unique id and a patch. */
-  updateNpmMetadatumById?: Maybe<UpdateNpmMetadatumPayload>;
-  /** Updates a single `OidcIssuer` using a unique key and a patch. */
-  updateOidcIssuer?: Maybe<UpdateOidcIssuerPayload>;
-  /** Updates a single `OidcIssuer` using its globally unique id and a patch. */
-  updateOidcIssuerById?: Maybe<UpdateOidcIssuerPayload>;
-  /** Updates a single `OidcIssuer` using a unique key and a patch. */
-  updateOidcIssuerByIssuer?: Maybe<UpdateOidcIssuerPayload>;
-  /** Updates a single `Plugin` using a unique key and a patch. */
-  updatePlugin?: Maybe<UpdatePluginPayload>;
-  /** Updates a single `Plugin` using its globally unique id and a patch. */
-  updatePluginById?: Maybe<UpdatePluginPayload>;
-  /** Updates a single `Plugin` using a unique key and a patch. */
-  updatePluginByName?: Maybe<UpdatePluginPayload>;
   /** Updates a single `Repository` using a unique key and a patch. */
   updateRepository?: Maybe<UpdateRepositoryPayload>;
   /** Updates a single `Repository` using its globally unique id and a patch. */
   updateRepositoryById?: Maybe<UpdateRepositoryPayload>;
-  /** Updates a single `ScanResult` using a unique key and a patch. */
-  updateScanResult?: Maybe<UpdateScanResultPayload>;
-  /** Updates a single `ScanResult` using its globally unique id and a patch. */
-  updateScanResultById?: Maybe<UpdateScanResultPayload>;
-  /** Updates a single `SchemaMetadatum` using a unique key and a patch. */
-  updateSchemaMetadatum?: Maybe<UpdateSchemaMetadatumPayload>;
-  /** Updates a single `SchemaMetadatum` using its globally unique id and a patch. */
-  updateSchemaMetadatumById?: Maybe<UpdateSchemaMetadatumPayload>;
   /** Updates a single `Tag` using a unique key and a patch. */
   updateTag?: Maybe<UpdateTagPayload>;
   /** Updates a single `Tag` using its globally unique id and a patch. */
   updateTagById?: Maybe<UpdateTagPayload>;
-  /** Updates a single `TrustedPublisher` using a unique key and a patch. */
-  updateTrustedPublisher?: Maybe<UpdateTrustedPublisherPayload>;
-  /** Updates a single `TrustedPublisher` using its globally unique id and a patch. */
-  updateTrustedPublisherById?: Maybe<UpdateTrustedPublisherPayload>;
-  /** Updates a single `UploadSession` using a unique key and a patch. */
-  updateUploadSession?: Maybe<UpdateUploadSessionPayload>;
-  /** Updates a single `UploadSession` using its globally unique id and a patch. */
-  updateUploadSessionById?: Maybe<UpdateUploadSessionPayload>;
-  /** Updates a single `WasmMetadatum` using a unique key and a patch. */
-  updateWasmMetadatum?: Maybe<UpdateWasmMetadatumPayload>;
-  /** Updates a single `WasmMetadatum` using its globally unique id and a patch. */
-  updateWasmMetadatumById?: Maybe<UpdateWasmMetadatumPayload>;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateApiTokenArgs = {
-  input: CreateApiTokenInput;
 };
 
 
@@ -2617,56 +1006,8 @@ export type MutationCreateArtifactArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateCargoMetadatumArgs = {
-  input: CreateCargoMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateContainerMetadatumArgs = {
-  input: CreateContainerMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateFederatedSkillCacheArgs = {
-  input: CreateFederatedSkillCacheInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateFederatedSourceArgs = {
-  input: CreateFederatedSourceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreateNamespaceArgs = {
   input: CreateNamespaceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateNpmDistTagArgs = {
-  input: CreateNpmDistTagInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateNpmMetadatumArgs = {
-  input: CreateNpmMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateOidcIssuerArgs = {
-  input: CreateOidcIssuerInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreatePluginArgs = {
-  input: CreatePluginInput;
 };
 
 
@@ -2677,50 +1018,8 @@ export type MutationCreateRepositoryArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateScanResultArgs = {
-  input: CreateScanResultInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateSchemaMetadatumArgs = {
-  input: CreateSchemaMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationCreateTagArgs = {
   input: CreateTagInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateTrustedPublisherArgs = {
-  input: CreateTrustedPublisherInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateUploadSessionArgs = {
-  input: CreateUploadSessionInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateWasmMetadatumArgs = {
-  input: CreateWasmMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteApiTokenArgs = {
-  input: DeleteApiTokenInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteApiTokenByIdArgs = {
-  input: DeleteApiTokenByIdInput;
 };
 
 
@@ -2733,60 +1032,6 @@ export type MutationDeleteArtifactArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteArtifactByIdArgs = {
   input: DeleteArtifactByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteCargoMetadatumArgs = {
-  input: DeleteCargoMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteCargoMetadatumByIdArgs = {
-  input: DeleteCargoMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteContainerMetadatumArgs = {
-  input: DeleteContainerMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteContainerMetadatumByIdArgs = {
-  input: DeleteContainerMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteFederatedSkillCacheArgs = {
-  input: DeleteFederatedSkillCacheInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteFederatedSkillCacheByIdArgs = {
-  input: DeleteFederatedSkillCacheByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteFederatedSourceArgs = {
-  input: DeleteFederatedSourceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteFederatedSourceByIdArgs = {
-  input: DeleteFederatedSourceByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteFederatedSourceByNamespaceArgs = {
-  input: DeleteFederatedSourceByNamespaceInput;
 };
 
 
@@ -2809,66 +1054,6 @@ export type MutationDeleteNamespaceByNameArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteNpmDistTagArgs = {
-  input: DeleteNpmDistTagInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteNpmDistTagByIdArgs = {
-  input: DeleteNpmDistTagByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteNpmMetadatumArgs = {
-  input: DeleteNpmMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteNpmMetadatumByIdArgs = {
-  input: DeleteNpmMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteOidcIssuerArgs = {
-  input: DeleteOidcIssuerInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteOidcIssuerByIdArgs = {
-  input: DeleteOidcIssuerByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteOidcIssuerByIssuerArgs = {
-  input: DeleteOidcIssuerByIssuerInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeletePluginArgs = {
-  input: DeletePluginInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeletePluginByIdArgs = {
-  input: DeletePluginByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeletePluginByNameArgs = {
-  input: DeletePluginByNameInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteRepositoryArgs = {
   input: DeleteRepositoryInput;
 };
@@ -2877,30 +1062,6 @@ export type MutationDeleteRepositoryArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationDeleteRepositoryByIdArgs = {
   input: DeleteRepositoryByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteScanResultArgs = {
-  input: DeleteScanResultInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteScanResultByIdArgs = {
-  input: DeleteScanResultByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteSchemaMetadatumArgs = {
-  input: DeleteSchemaMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteSchemaMetadatumByIdArgs = {
-  input: DeleteSchemaMetadatumByIdInput;
 };
 
 
@@ -2917,54 +1078,6 @@ export type MutationDeleteTagByIdArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteTrustedPublisherArgs = {
-  input: DeleteTrustedPublisherInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteTrustedPublisherByIdArgs = {
-  input: DeleteTrustedPublisherByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteUploadSessionArgs = {
-  input: DeleteUploadSessionInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteUploadSessionByIdArgs = {
-  input: DeleteUploadSessionByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteWasmMetadatumArgs = {
-  input: DeleteWasmMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationDeleteWasmMetadatumByIdArgs = {
-  input: DeleteWasmMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateApiTokenArgs = {
-  input: UpdateApiTokenInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateApiTokenByIdArgs = {
-  input: UpdateApiTokenByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateArtifactArgs = {
   input: UpdateArtifactInput;
 };
@@ -2973,60 +1086,6 @@ export type MutationUpdateArtifactArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateArtifactByIdArgs = {
   input: UpdateArtifactByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateCargoMetadatumArgs = {
-  input: UpdateCargoMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateCargoMetadatumByIdArgs = {
-  input: UpdateCargoMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateContainerMetadatumArgs = {
-  input: UpdateContainerMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateContainerMetadatumByIdArgs = {
-  input: UpdateContainerMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateFederatedSkillCacheArgs = {
-  input: UpdateFederatedSkillCacheInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateFederatedSkillCacheByIdArgs = {
-  input: UpdateFederatedSkillCacheByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateFederatedSourceArgs = {
-  input: UpdateFederatedSourceInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateFederatedSourceByIdArgs = {
-  input: UpdateFederatedSourceByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateFederatedSourceByNamespaceArgs = {
-  input: UpdateFederatedSourceByNamespaceInput;
 };
 
 
@@ -3049,66 +1108,6 @@ export type MutationUpdateNamespaceByNameArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateNpmDistTagArgs = {
-  input: UpdateNpmDistTagInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateNpmDistTagByIdArgs = {
-  input: UpdateNpmDistTagByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateNpmMetadatumArgs = {
-  input: UpdateNpmMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateNpmMetadatumByIdArgs = {
-  input: UpdateNpmMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateOidcIssuerArgs = {
-  input: UpdateOidcIssuerInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateOidcIssuerByIdArgs = {
-  input: UpdateOidcIssuerByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateOidcIssuerByIssuerArgs = {
-  input: UpdateOidcIssuerByIssuerInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdatePluginArgs = {
-  input: UpdatePluginInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdatePluginByIdArgs = {
-  input: UpdatePluginByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdatePluginByNameArgs = {
-  input: UpdatePluginByNameInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateRepositoryArgs = {
   input: UpdateRepositoryInput;
 };
@@ -3121,30 +1120,6 @@ export type MutationUpdateRepositoryByIdArgs = {
 
 
 /** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateScanResultArgs = {
-  input: UpdateScanResultInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateScanResultByIdArgs = {
-  input: UpdateScanResultByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateSchemaMetadatumArgs = {
-  input: UpdateSchemaMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateSchemaMetadatumByIdArgs = {
-  input: UpdateSchemaMetadatumByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateTagArgs = {
   input: UpdateTagInput;
 };
@@ -3153,42 +1128,6 @@ export type MutationUpdateTagArgs = {
 /** The root mutation type which contains root level fields which mutate data. */
 export type MutationUpdateTagByIdArgs = {
   input: UpdateTagByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateTrustedPublisherArgs = {
-  input: UpdateTrustedPublisherInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateTrustedPublisherByIdArgs = {
-  input: UpdateTrustedPublisherByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateUploadSessionArgs = {
-  input: UpdateUploadSessionInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateUploadSessionByIdArgs = {
-  input: UpdateUploadSessionByIdInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateWasmMetadatumArgs = {
-  input: UpdateWasmMetadatumInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationUpdateWasmMetadatumByIdArgs = {
-  input: UpdateWasmMetadatumByIdInput;
 };
 
 export type Namespace = Node & {
@@ -3204,8 +1143,6 @@ export type Namespace = Node & {
   /** Reads and enables pagination through a set of `Repository`. */
   repositories: RepositoryConnection;
   rowId: Scalars['UUID']['output'];
-  /** Reads and enables pagination through a set of `TrustedPublisher`. */
-  trustedPublishers: TrustedPublisherConnection;
   updatedAt?: Maybe<Scalars['Datetime']['output']>;
 };
 
@@ -3231,18 +1168,6 @@ export type NamespaceRepositoriesArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<RepositoryOrderBy>>;
-};
-
-
-export type NamespaceTrustedPublishersArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<TrustedPublisherCondition>;
-  filter?: InputMaybe<TrustedPublisherFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<TrustedPublisherOrderBy>>;
 };
 
 /**
@@ -3302,10 +1227,6 @@ export type NamespaceFilter = {
   repositoriesExist?: InputMaybe<Scalars['Boolean']['input']>;
   /** Filter by the object’s `rowId` field. */
   rowId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `trustedPublishers` relation. */
-  trustedPublishers?: InputMaybe<NamespaceToManyTrustedPublisherFilter>;
-  /** Some related `trustedPublishers` exist. */
-  trustedPublishersExist?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** An input for mutations affecting `Namespace` */
@@ -3359,16 +1280,6 @@ export type NamespaceToManyRepositoryFilter = {
   none?: InputMaybe<RepositoryFilter>;
   /** Some related `Repository` matches the filter criteria. All fields are combined with a logical ‘and.’ */
   some?: InputMaybe<RepositoryFilter>;
-};
-
-/** A filter to be used against many `TrustedPublisher` object types. All fields are combined with a logical ‘and.’ */
-export type NamespaceToManyTrustedPublisherFilter = {
-  /** Every related `TrustedPublisher` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<TrustedPublisherFilter>;
-  /** No related `TrustedPublisher` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<TrustedPublisherFilter>;
-  /** Some related `TrustedPublisher` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<TrustedPublisherFilter>;
 };
 
 /** An object with a globally unique `ID`. */
@@ -3444,16 +1355,6 @@ export type NpmDistTagFilter = {
   tag?: InputMaybe<StringFilter>;
 };
 
-/** An input for mutations affecting `NpmDistTag` */
-export type NpmDistTagInput = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  repositoryId: Scalars['UUID']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  tag: Scalars['String']['input'];
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  version: Scalars['String']['input'];
-};
-
 /** Methods to use when ordering `NpmDistTag`. */
 export enum NpmDistTagOrderBy {
   Natural = 'NATURAL',
@@ -3466,16 +1367,6 @@ export enum NpmDistTagOrderBy {
   TagAsc = 'TAG_ASC',
   TagDesc = 'TAG_DESC'
 }
-
-/** Represents an update to a `NpmDistTag`. Fields that are set will be updated. */
-export type NpmDistTagPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  tag?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  version?: InputMaybe<Scalars['String']['input']>;
-};
 
 export type NpmMetadatum = Node & {
   __typename?: 'NpmMetadatum';
@@ -3551,19 +1442,6 @@ export type NpmMetadatumFilter = {
   version?: InputMaybe<StringFilter>;
 };
 
-/** An input for mutations affecting `NpmMetadatum` */
-export type NpmMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  integrity: Scalars['String']['input'];
-  manifest: Scalars['JSON']['input'];
-  name: Scalars['String']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  shasum: Scalars['String']['input'];
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  version: Scalars['String']['input'];
-};
-
 /** Methods to use when ordering `NpmMetadatum`. */
 export enum NpmMetadatumOrderBy {
   ArtifactIdAsc = 'ARTIFACT_ID_ASC',
@@ -3579,143 +1457,6 @@ export enum NpmMetadatumOrderBy {
   VersionDesc = 'VERSION_DESC'
 }
 
-/** Represents an update to a `NpmMetadatum`. Fields that are set will be updated. */
-export type NpmMetadatumPatch = {
-  artifactId?: InputMaybe<Scalars['UUID']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  integrity?: InputMaybe<Scalars['String']['input']>;
-  manifest?: InputMaybe<Scalars['JSON']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  shasum?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  version?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type OidcIssuer = Node & {
-  __typename?: 'OidcIssuer';
-  audience: Scalars['String']['output'];
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  enabled: Scalars['Boolean']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  id: Scalars['ID']['output'];
-  issuer: Scalars['String']['output'];
-  jwksAuthTokenPath?: Maybe<Scalars['String']['output']>;
-  jwksUri?: Maybe<Scalars['String']['output']>;
-  rowId: Scalars['UUID']['output'];
-  /** Reads and enables pagination through a set of `TrustedPublisher`. */
-  trustedPublishersByIssuerId: TrustedPublisherConnection;
-  updatedAt?: Maybe<Scalars['Datetime']['output']>;
-};
-
-
-export type OidcIssuerTrustedPublishersByIssuerIdArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<TrustedPublisherCondition>;
-  filter?: InputMaybe<TrustedPublisherFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<TrustedPublisherOrderBy>>;
-};
-
-/**
- * A condition to be used against `OidcIssuer` object types. All fields are tested
- * for equality and combined with a logical ‘and.’
- */
-export type OidcIssuerCondition = {
-  /** Checks for equality with the object’s `issuer` field. */
-  issuer?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `rowId` field. */
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** A connection to a list of `OidcIssuer` values. */
-export type OidcIssuerConnection = {
-  __typename?: 'OidcIssuerConnection';
-  /** A list of edges which contains the `OidcIssuer` and cursor to aid in pagination. */
-  edges: Array<Maybe<OidcIssuerEdge>>;
-  /** A list of `OidcIssuer` objects. */
-  nodes: Array<Maybe<OidcIssuer>>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `OidcIssuer` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `OidcIssuer` edge in the connection. */
-export type OidcIssuerEdge = {
-  __typename?: 'OidcIssuerEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `OidcIssuer` at the end of the edge. */
-  node?: Maybe<OidcIssuer>;
-};
-
-/** A filter to be used against `OidcIssuer` object types. All fields are combined with a logical ‘and.’ */
-export type OidcIssuerFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<OidcIssuerFilter>>;
-  /** Filter by the object’s `issuer` field. */
-  issuer?: InputMaybe<StringFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<OidcIssuerFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<OidcIssuerFilter>>;
-  /** Filter by the object’s `rowId` field. */
-  rowId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `trustedPublishersByIssuerId` relation. */
-  trustedPublishersByIssuerId?: InputMaybe<OidcIssuerToManyTrustedPublisherFilter>;
-  /** Some related `trustedPublishersByIssuerId` exist. */
-  trustedPublishersByIssuerIdExist?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
-/** An input for mutations affecting `OidcIssuer` */
-export type OidcIssuerInput = {
-  audience: Scalars['String']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  issuer: Scalars['String']['input'];
-  jwksAuthTokenPath?: InputMaybe<Scalars['String']['input']>;
-  jwksUri?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-/** Methods to use when ordering `OidcIssuer`. */
-export enum OidcIssuerOrderBy {
-  IssuerAsc = 'ISSUER_ASC',
-  IssuerDesc = 'ISSUER_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  RowIdAsc = 'ROW_ID_ASC',
-  RowIdDesc = 'ROW_ID_DESC'
-}
-
-/** Represents an update to a `OidcIssuer`. Fields that are set will be updated. */
-export type OidcIssuerPatch = {
-  audience?: InputMaybe<Scalars['String']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  issuer?: InputMaybe<Scalars['String']['input']>;
-  jwksAuthTokenPath?: InputMaybe<Scalars['String']['input']>;
-  jwksUri?: InputMaybe<Scalars['String']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-/** A filter to be used against many `TrustedPublisher` object types. All fields are combined with a logical ‘and.’ */
-export type OidcIssuerToManyTrustedPublisherFilter = {
-  /** Every related `TrustedPublisher` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<TrustedPublisherFilter>;
-  /** No related `TrustedPublisher` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<TrustedPublisherFilter>;
-  /** Some related `TrustedPublisher` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<TrustedPublisherFilter>;
-};
-
 /** Information about pagination in a connection. */
 export type PageInfo = {
   __typename?: 'PageInfo';
@@ -3729,84 +1470,93 @@ export type PageInfo = {
   startCursor?: Maybe<Scalars['Cursor']['output']>;
 };
 
-export type Plugin = Node & {
-  __typename?: 'Plugin';
-  bin?: Maybe<Scalars['String']['output']>;
-  commands?: Maybe<Scalars['JSON']['output']>;
+export type PypiMetadatum = Node & {
+  __typename?: 'PypiMetadatum';
+  /** Reads a single `Artifact` that is related to this `PypiMetadatum`. */
+  artifact?: Maybe<Artifact>;
+  artifactId: Scalars['UUID']['output'];
+  blake2256?: Maybe<Scalars['String']['output']>;
   createdAt?: Maybe<Scalars['Datetime']['output']>;
-  description: Scalars['String']['output'];
-  endpoint?: Maybe<Scalars['String']['output']>;
+  filename: Scalars['String']['output'];
+  filetype: Scalars['String']['output'];
   /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
   id: Scalars['ID']['output'];
+  metadataVersion?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
-  packages?: Maybe<Scalars['JSON']['output']>;
+  pythonVersion?: Maybe<Scalars['String']['output']>;
+  requiresDist: Scalars['JSON']['output'];
+  requiresPython?: Maybe<Scalars['String']['output']>;
   rowId: Scalars['UUID']['output'];
-  type: Scalars['String']['output'];
+  sha256: Scalars['String']['output'];
+  summary?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['Datetime']['output']>;
   version: Scalars['String']['output'];
+  yanked: Scalars['Boolean']['output'];
 };
 
-/** A condition to be used against `Plugin` object types. All fields are tested for equality and combined with a logical ‘and.’ */
-export type PluginCondition = {
+/**
+ * A condition to be used against `PypiMetadatum` object types. All fields are
+ * tested for equality and combined with a logical ‘and.’
+ */
+export type PypiMetadatumCondition = {
+  /** Checks for equality with the object’s `artifactId` field. */
+  artifactId?: InputMaybe<Scalars['UUID']['input']>;
+  /** Checks for equality with the object’s `filename` field. */
+  filename?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `name` field. */
   name?: InputMaybe<Scalars['String']['input']>;
   /** Checks for equality with the object’s `rowId` field. */
   rowId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
-/** A connection to a list of `Plugin` values. */
-export type PluginConnection = {
-  __typename?: 'PluginConnection';
-  /** A list of edges which contains the `Plugin` and cursor to aid in pagination. */
-  edges: Array<Maybe<PluginEdge>>;
-  /** A list of `Plugin` objects. */
-  nodes: Array<Maybe<Plugin>>;
+/** A connection to a list of `PypiMetadatum` values. */
+export type PypiMetadatumConnection = {
+  __typename?: 'PypiMetadatumConnection';
+  /** A list of edges which contains the `PypiMetadatum` and cursor to aid in pagination. */
+  edges: Array<Maybe<PypiMetadatumEdge>>;
+  /** A list of `PypiMetadatum` objects. */
+  nodes: Array<Maybe<PypiMetadatum>>;
   /** Information to aid in pagination. */
   pageInfo: PageInfo;
-  /** The count of *all* `Plugin` you could get from the connection. */
+  /** The count of *all* `PypiMetadatum` you could get from the connection. */
   totalCount: Scalars['Int']['output'];
 };
 
-/** A `Plugin` edge in the connection. */
-export type PluginEdge = {
-  __typename?: 'PluginEdge';
+/** A `PypiMetadatum` edge in the connection. */
+export type PypiMetadatumEdge = {
+  __typename?: 'PypiMetadatumEdge';
   /** A cursor for use in pagination. */
   cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `Plugin` at the end of the edge. */
-  node?: Maybe<Plugin>;
+  /** The `PypiMetadatum` at the end of the edge. */
+  node?: Maybe<PypiMetadatum>;
 };
 
-/** A filter to be used against `Plugin` object types. All fields are combined with a logical ‘and.’ */
-export type PluginFilter = {
+/** A filter to be used against `PypiMetadatum` object types. All fields are combined with a logical ‘and.’ */
+export type PypiMetadatumFilter = {
   /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<PluginFilter>>;
+  and?: InputMaybe<Array<PypiMetadatumFilter>>;
+  /** Filter by the object’s `artifact` relation. */
+  artifact?: InputMaybe<ArtifactFilter>;
+  /** Filter by the object’s `artifactId` field. */
+  artifactId?: InputMaybe<UuidFilter>;
+  /** Filter by the object’s `filename` field. */
+  filename?: InputMaybe<StringFilter>;
   /** Filter by the object’s `name` field. */
   name?: InputMaybe<StringFilter>;
   /** Negates the expression. */
-  not?: InputMaybe<PluginFilter>;
+  not?: InputMaybe<PypiMetadatumFilter>;
   /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<PluginFilter>>;
+  or?: InputMaybe<Array<PypiMetadatumFilter>>;
   /** Filter by the object’s `rowId` field. */
   rowId?: InputMaybe<UuidFilter>;
 };
 
-/** An input for mutations affecting `Plugin` */
-export type PluginInput = {
-  bin?: InputMaybe<Scalars['String']['input']>;
-  commands?: InputMaybe<Scalars['JSON']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  description: Scalars['String']['input'];
-  endpoint?: InputMaybe<Scalars['String']['input']>;
-  name: Scalars['String']['input'];
-  packages?: InputMaybe<Scalars['JSON']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  type: Scalars['String']['input'];
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  version: Scalars['String']['input'];
-};
-
-/** Methods to use when ordering `Plugin`. */
-export enum PluginOrderBy {
+/** Methods to use when ordering `PypiMetadatum`. */
+export enum PypiMetadatumOrderBy {
+  ArtifactIdAsc = 'ARTIFACT_ID_ASC',
+  ArtifactIdDesc = 'ARTIFACT_ID_DESC',
+  FilenameAsc = 'FILENAME_ASC',
+  FilenameDesc = 'FILENAME_DESC',
   NameAsc = 'NAME_ASC',
   NameDesc = 'NAME_DESC',
   Natural = 'NATURAL',
@@ -3815,21 +1565,6 @@ export enum PluginOrderBy {
   RowIdAsc = 'ROW_ID_ASC',
   RowIdDesc = 'ROW_ID_DESC'
 }
-
-/** Represents an update to a `Plugin`. Fields that are set will be updated. */
-export type PluginPatch = {
-  bin?: InputMaybe<Scalars['String']['input']>;
-  commands?: InputMaybe<Scalars['JSON']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  description?: InputMaybe<Scalars['String']['input']>;
-  endpoint?: InputMaybe<Scalars['String']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  packages?: InputMaybe<Scalars['JSON']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  type?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  version?: InputMaybe<Scalars['String']['input']>;
-};
 
 /** The root query type which gives access points into the data universe. */
 export type Query = Node & {
@@ -3850,16 +1585,6 @@ export type Query = Node & {
   containerMetadata?: Maybe<ContainerMetadatumConnection>;
   /** Get a single `ContainerMetadatum`. */
   containerMetadatum?: Maybe<ContainerMetadatum>;
-  /** Get a single `FederatedSkillCache`. */
-  federatedSkillCache?: Maybe<FederatedSkillCache>;
-  /** Reads and enables pagination through a set of `FederatedSkillCache`. */
-  federatedSkillCaches?: Maybe<FederatedSkillCacheConnection>;
-  /** Get a single `FederatedSource`. */
-  federatedSource?: Maybe<FederatedSource>;
-  /** Get a single `FederatedSource`. */
-  federatedSourceByNamespace?: Maybe<FederatedSource>;
-  /** Reads and enables pagination through a set of `FederatedSource`. */
-  federatedSources?: Maybe<FederatedSourceConnection>;
   /** The root query type must be a `Node` to work well with Relay 1 mutations. This just resolves to `query`. */
   id: Scalars['ID']['output'];
   /** Get a single `Namespace`. */
@@ -3876,18 +1601,10 @@ export type Query = Node & {
   npmMetadata?: Maybe<NpmMetadatumConnection>;
   /** Get a single `NpmMetadatum`. */
   npmMetadatum?: Maybe<NpmMetadatum>;
-  /** Get a single `OidcIssuer`. */
-  oidcIssuer?: Maybe<OidcIssuer>;
-  /** Get a single `OidcIssuer`. */
-  oidcIssuerByIssuer?: Maybe<OidcIssuer>;
-  /** Reads and enables pagination through a set of `OidcIssuer`. */
-  oidcIssuers?: Maybe<OidcIssuerConnection>;
-  /** Get a single `Plugin`. */
-  plugin?: Maybe<Plugin>;
-  /** Get a single `Plugin`. */
-  pluginByName?: Maybe<Plugin>;
-  /** Reads and enables pagination through a set of `Plugin`. */
-  plugins?: Maybe<PluginConnection>;
+  /** Reads and enables pagination through a set of `PypiMetadatum`. */
+  pypiMetadata?: Maybe<PypiMetadatumConnection>;
+  /** Get a single `PypiMetadatum`. */
+  pypiMetadatum?: Maybe<PypiMetadatum>;
   /**
    * Exposes the root query type nested one level down. This is helpful for Relay 1
    * which can only query top level fields if they are in a particular form.
@@ -3909,14 +1626,6 @@ export type Query = Node & {
   tag?: Maybe<Tag>;
   /** Reads and enables pagination through a set of `Tag`. */
   tags?: Maybe<TagConnection>;
-  /** Get a single `TrustedPublisher`. */
-  trustedPublisher?: Maybe<TrustedPublisher>;
-  /** Reads and enables pagination through a set of `TrustedPublisher`. */
-  trustedPublishers?: Maybe<TrustedPublisherConnection>;
-  /** Get a single `UploadSession`. */
-  uploadSession?: Maybe<UploadSession>;
-  /** Reads and enables pagination through a set of `UploadSession`. */
-  uploadSessions?: Maybe<UploadSessionConnection>;
   /** Reads and enables pagination through a set of `WasmMetadatum`. */
   wasmMetadata?: Maybe<WasmMetadatumConnection>;
   /** Get a single `WasmMetadatum`. */
@@ -4001,50 +1710,6 @@ export type QueryContainerMetadatumArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryFederatedSkillCacheArgs = {
-  rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFederatedSkillCachesArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FederatedSkillCacheCondition>;
-  filter?: InputMaybe<FederatedSkillCacheFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FederatedSkillCacheOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFederatedSourceArgs = {
-  rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFederatedSourceByNamespaceArgs = {
-  namespace: Scalars['String']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFederatedSourcesArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FederatedSourceCondition>;
-  filter?: InputMaybe<FederatedSourceFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FederatedSourceOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryNamespaceArgs = {
   rowId: Scalars['UUID']['input'];
 };
@@ -4108,52 +1773,21 @@ export type QueryNpmMetadatumArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryOidcIssuerArgs = {
-  rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryOidcIssuerByIssuerArgs = {
-  issuer: Scalars['String']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryOidcIssuersArgs = {
+export type QueryPypiMetadataArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<OidcIssuerCondition>;
-  filter?: InputMaybe<OidcIssuerFilter>;
+  condition?: InputMaybe<PypiMetadatumCondition>;
+  filter?: InputMaybe<PypiMetadatumFilter>;
   first?: InputMaybe<Scalars['Int']['input']>;
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<OidcIssuerOrderBy>>;
+  orderBy?: InputMaybe<Array<PypiMetadatumOrderBy>>;
 };
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryPluginArgs = {
+export type QueryPypiMetadatumArgs = {
   rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPluginByNameArgs = {
-  name: Scalars['String']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPluginsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PluginCondition>;
-  filter?: InputMaybe<PluginFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PluginOrderBy>>;
 };
 
 
@@ -4234,44 +1868,6 @@ export type QueryTagsArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryTrustedPublisherArgs = {
-  rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryTrustedPublishersArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<TrustedPublisherCondition>;
-  filter?: InputMaybe<TrustedPublisherFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<TrustedPublisherOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryUploadSessionArgs = {
-  rowId: Scalars['UUID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryUploadSessionsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<UploadSessionCondition>;
-  filter?: InputMaybe<UploadSessionFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<UploadSessionOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryWasmMetadataArgs = {
   after?: InputMaybe<Scalars['Cursor']['input']>;
   before?: InputMaybe<Scalars['Cursor']['input']>;
@@ -4312,8 +1908,6 @@ export type Repository = Node & {
   /** Reads and enables pagination through a set of `Tag`. */
   tags: TagConnection;
   updatedAt?: Maybe<Scalars['Datetime']['output']>;
-  /** Reads and enables pagination through a set of `UploadSession`. */
-  uploadSessions: UploadSessionConnection;
 };
 
 
@@ -4362,18 +1956,6 @@ export type RepositoryTagsArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<TagOrderBy>>;
-};
-
-
-export type RepositoryUploadSessionsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<UploadSessionCondition>;
-  filter?: InputMaybe<UploadSessionFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<UploadSessionOrderBy>>;
 };
 
 /**
@@ -4447,10 +2029,6 @@ export type RepositoryFilter = {
   tags?: InputMaybe<RepositoryToManyTagFilter>;
   /** Some related `tags` exist. */
   tagsExist?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `uploadSessions` relation. */
-  uploadSessions?: InputMaybe<RepositoryToManyUploadSessionFilter>;
-  /** Some related `uploadSessions` exist. */
-  uploadSessionsExist?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** An input for mutations affecting `Repository` */
@@ -4534,16 +2112,6 @@ export type RepositoryToManyTagFilter = {
   some?: InputMaybe<TagFilter>;
 };
 
-/** A filter to be used against many `UploadSession` object types. All fields are combined with a logical ‘and.’ */
-export type RepositoryToManyUploadSessionFilter = {
-  /** Every related `UploadSession` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  every?: InputMaybe<UploadSessionFilter>;
-  /** No related `UploadSession` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  none?: InputMaybe<UploadSessionFilter>;
-  /** Some related `UploadSession` matches the filter criteria. All fields are combined with a logical ‘and.’ */
-  some?: InputMaybe<UploadSessionFilter>;
-};
-
 export type ScanResult = Node & {
   __typename?: 'ScanResult';
   /** Reads a single `Artifact` that is related to this `ScanResult`. */
@@ -4618,23 +2186,6 @@ export type ScanResultFilter = {
   status?: InputMaybe<StringFilter>;
 };
 
-/** An input for mutations affecting `ScanResult` */
-export type ScanResultInput = {
-  artifactId: Scalars['UUID']['input'];
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  critical?: InputMaybe<Scalars['Int']['input']>;
-  error?: InputMaybe<Scalars['String']['input']>;
-  findings?: InputMaybe<Scalars['JSON']['input']>;
-  high?: InputMaybe<Scalars['Int']['input']>;
-  low?: InputMaybe<Scalars['Int']['input']>;
-  medium?: InputMaybe<Scalars['Int']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  scannedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  scanner?: InputMaybe<Scalars['String']['input']>;
-  status?: InputMaybe<Scalars['String']['input']>;
-  unknown?: InputMaybe<Scalars['Int']['input']>;
-};
-
 /** Methods to use when ordering `ScanResult`. */
 export enum ScanResultOrderBy {
   ArtifactIdAsc = 'ARTIFACT_ID_ASC',
@@ -4647,23 +2198,6 @@ export enum ScanResultOrderBy {
   StatusAsc = 'STATUS_ASC',
   StatusDesc = 'STATUS_DESC'
 }
-
-/** Represents an update to a `ScanResult`. Fields that are set will be updated. */
-export type ScanResultPatch = {
-  artifactId?: InputMaybe<Scalars['UUID']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  critical?: InputMaybe<Scalars['Int']['input']>;
-  error?: InputMaybe<Scalars['String']['input']>;
-  findings?: InputMaybe<Scalars['JSON']['input']>;
-  high?: InputMaybe<Scalars['Int']['input']>;
-  low?: InputMaybe<Scalars['Int']['input']>;
-  medium?: InputMaybe<Scalars['Int']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  scannedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  scanner?: InputMaybe<Scalars['String']['input']>;
-  status?: InputMaybe<Scalars['String']['input']>;
-  unknown?: InputMaybe<Scalars['Int']['input']>;
-};
 
 export type SchemaMetadatum = Node & {
   __typename?: 'SchemaMetadatum';
@@ -4723,15 +2257,6 @@ export type SchemaMetadatumFilter = {
   or?: InputMaybe<Array<SchemaMetadatumFilter>>;
 };
 
-/** An input for mutations affecting `SchemaMetadatum` */
-export type SchemaMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  isValid?: InputMaybe<Scalars['Boolean']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  validationErrors?: InputMaybe<Scalars['JSON']['input']>;
-  version?: InputMaybe<Scalars['String']['input']>;
-};
-
 /** Methods to use when ordering `SchemaMetadatum`. */
 export enum SchemaMetadatumOrderBy {
   ArtifactIdAsc = 'ARTIFACT_ID_ASC',
@@ -4740,15 +2265,6 @@ export enum SchemaMetadatumOrderBy {
   PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
   PrimaryKeyDesc = 'PRIMARY_KEY_DESC'
 }
-
-/** Represents an update to a `SchemaMetadatum`. Fields that are set will be updated. */
-export type SchemaMetadatumPatch = {
-  artifactId?: InputMaybe<Scalars['UUID']['input']>;
-  isValid?: InputMaybe<Scalars['Boolean']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  validationErrors?: InputMaybe<Scalars['JSON']['input']>;
-  version?: InputMaybe<Scalars['String']['input']>;
-};
 
 /** A filter to be used against String fields. All fields are combined with a logical ‘and.’ */
 export type StringFilter = {
@@ -4935,146 +2451,6 @@ export type TagPatch = {
   updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
 };
 
-export type TrustedPublisher = Node & {
-  __typename?: 'TrustedPublisher';
-  claimConstraints: Scalars['JSON']['output'];
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  createdBy: Scalars['String']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  id: Scalars['ID']['output'];
-  isActive: Scalars['Boolean']['output'];
-  /** Reads a single `OidcIssuer` that is related to this `TrustedPublisher`. */
-  issuer?: Maybe<OidcIssuer>;
-  issuerId: Scalars['UUID']['output'];
-  lastUsedAt?: Maybe<Scalars['Datetime']['output']>;
-  /** Reads a single `Namespace` that is related to this `TrustedPublisher`. */
-  namespace?: Maybe<Namespace>;
-  namespaceId: Scalars['UUID']['output'];
-  /** Reads a single `Repository` that is related to this `TrustedPublisher`. */
-  repository?: Maybe<Repository>;
-  repositoryId?: Maybe<Scalars['UUID']['output']>;
-  rowId: Scalars['UUID']['output'];
-  scope: Scalars['String']['output'];
-  subject: Scalars['String']['output'];
-  updatedAt?: Maybe<Scalars['Datetime']['output']>;
-};
-
-/**
- * A condition to be used against `TrustedPublisher` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type TrustedPublisherCondition = {
-  /** Checks for equality with the object’s `isActive` field. */
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Checks for equality with the object’s `issuerId` field. */
-  issuerId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `namespaceId` field. */
-  namespaceId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `rowId` field. */
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `subject` field. */
-  subject?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** A connection to a list of `TrustedPublisher` values. */
-export type TrustedPublisherConnection = {
-  __typename?: 'TrustedPublisherConnection';
-  /** A list of edges which contains the `TrustedPublisher` and cursor to aid in pagination. */
-  edges: Array<Maybe<TrustedPublisherEdge>>;
-  /** A list of `TrustedPublisher` objects. */
-  nodes: Array<Maybe<TrustedPublisher>>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `TrustedPublisher` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `TrustedPublisher` edge in the connection. */
-export type TrustedPublisherEdge = {
-  __typename?: 'TrustedPublisherEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `TrustedPublisher` at the end of the edge. */
-  node?: Maybe<TrustedPublisher>;
-};
-
-/** A filter to be used against `TrustedPublisher` object types. All fields are combined with a logical ‘and.’ */
-export type TrustedPublisherFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<TrustedPublisherFilter>>;
-  /** Filter by the object’s `isActive` field. */
-  isActive?: InputMaybe<BooleanFilter>;
-  /** Filter by the object’s `issuer` relation. */
-  issuer?: InputMaybe<OidcIssuerFilter>;
-  /** Filter by the object’s `issuerId` field. */
-  issuerId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `namespace` relation. */
-  namespace?: InputMaybe<NamespaceFilter>;
-  /** Filter by the object’s `namespaceId` field. */
-  namespaceId?: InputMaybe<UuidFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<TrustedPublisherFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<TrustedPublisherFilter>>;
-  /** Filter by the object’s `repository` relation. */
-  repository?: InputMaybe<RepositoryFilter>;
-  /** A related `repository` exists. */
-  repositoryExists?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Filter by the object’s `rowId` field. */
-  rowId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `subject` field. */
-  subject?: InputMaybe<StringFilter>;
-};
-
-/** An input for mutations affecting `TrustedPublisher` */
-export type TrustedPublisherInput = {
-  claimConstraints?: InputMaybe<Scalars['JSON']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  createdBy: Scalars['String']['input'];
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  issuerId: Scalars['UUID']['input'];
-  lastUsedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  namespaceId: Scalars['UUID']['input'];
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  scope?: InputMaybe<Scalars['String']['input']>;
-  subject: Scalars['String']['input'];
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
-/** Methods to use when ordering `TrustedPublisher`. */
-export enum TrustedPublisherOrderBy {
-  IssuerIdAsc = 'ISSUER_ID_ASC',
-  IssuerIdDesc = 'ISSUER_ID_DESC',
-  IsActiveAsc = 'IS_ACTIVE_ASC',
-  IsActiveDesc = 'IS_ACTIVE_DESC',
-  NamespaceIdAsc = 'NAMESPACE_ID_ASC',
-  NamespaceIdDesc = 'NAMESPACE_ID_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  RowIdAsc = 'ROW_ID_ASC',
-  RowIdDesc = 'ROW_ID_DESC',
-  SubjectAsc = 'SUBJECT_ASC',
-  SubjectDesc = 'SUBJECT_DESC'
-}
-
-/** Represents an update to a `TrustedPublisher`. Fields that are set will be updated. */
-export type TrustedPublisherPatch = {
-  claimConstraints?: InputMaybe<Scalars['JSON']['input']>;
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  createdBy?: InputMaybe<Scalars['String']['input']>;
-  isActive?: InputMaybe<Scalars['Boolean']['input']>;
-  issuerId?: InputMaybe<Scalars['UUID']['input']>;
-  lastUsedAt?: InputMaybe<Scalars['Datetime']['input']>;
-  namespaceId?: InputMaybe<Scalars['UUID']['input']>;
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-  scope?: InputMaybe<Scalars['String']['input']>;
-  subject?: InputMaybe<Scalars['String']['input']>;
-  updatedAt?: InputMaybe<Scalars['Datetime']['input']>;
-};
-
 /** A filter to be used against UUID fields. All fields are combined with a logical ‘and.’ */
 export type UuidFilter = {
   /** Not equal to the specified value, treating null like an ordinary value. */
@@ -5099,53 +2475,6 @@ export type UuidFilter = {
   notEqualTo?: InputMaybe<Scalars['UUID']['input']>;
   /** Not included in the specified list. */
   notIn?: InputMaybe<Array<Scalars['UUID']['input']>>;
-};
-
-/** All input for the `updateApiTokenById` mutation. */
-export type UpdateApiTokenByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ApiToken` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ApiToken` being updated. */
-  patch: ApiTokenPatch;
-};
-
-/** All input for the `updateApiToken` mutation. */
-export type UpdateApiTokenInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `ApiToken` being updated. */
-  patch: ApiTokenPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `ApiToken` mutation. */
-export type UpdateApiTokenPayload = {
-  __typename?: 'UpdateApiTokenPayload';
-  /** The `ApiToken` that was updated by this mutation. */
-  apiToken?: Maybe<ApiToken>;
-  /** An edge for our `ApiToken`. May be used by Relay 1. */
-  apiTokenEdge?: Maybe<ApiTokenEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `ApiToken` mutation. */
-export type UpdateApiTokenPayloadApiTokenEdgeArgs = {
-  orderBy?: Array<ApiTokenOrderBy>;
 };
 
 /** All input for the `updateArtifactById` mutation. */
@@ -5193,206 +2522,6 @@ export type UpdateArtifactPayload = {
 /** The output of our update `Artifact` mutation. */
 export type UpdateArtifactPayloadArtifactEdgeArgs = {
   orderBy?: Array<ArtifactOrderBy>;
-};
-
-/** All input for the `updateCargoMetadatumById` mutation. */
-export type UpdateCargoMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `CargoMetadatum` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `CargoMetadatum` being updated. */
-  patch: CargoMetadatumPatch;
-};
-
-/** All input for the `updateCargoMetadatum` mutation. */
-export type UpdateCargoMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `CargoMetadatum` being updated. */
-  patch: CargoMetadatumPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `CargoMetadatum` mutation. */
-export type UpdateCargoMetadatumPayload = {
-  __typename?: 'UpdateCargoMetadatumPayload';
-  /** The `CargoMetadatum` that was updated by this mutation. */
-  cargoMetadatum?: Maybe<CargoMetadatum>;
-  /** An edge for our `CargoMetadatum`. May be used by Relay 1. */
-  cargoMetadatumEdge?: Maybe<CargoMetadatumEdge>;
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `CargoMetadatum` mutation. */
-export type UpdateCargoMetadatumPayloadCargoMetadatumEdgeArgs = {
-  orderBy?: Array<CargoMetadatumOrderBy>;
-};
-
-/** All input for the `updateContainerMetadatumById` mutation. */
-export type UpdateContainerMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ContainerMetadatum` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ContainerMetadatum` being updated. */
-  patch: ContainerMetadatumPatch;
-};
-
-/** All input for the `updateContainerMetadatum` mutation. */
-export type UpdateContainerMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `ContainerMetadatum` being updated. */
-  patch: ContainerMetadatumPatch;
-};
-
-/** The output of our update `ContainerMetadatum` mutation. */
-export type UpdateContainerMetadatumPayload = {
-  __typename?: 'UpdateContainerMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `ContainerMetadatum` that was updated by this mutation. */
-  containerMetadatum?: Maybe<ContainerMetadatum>;
-  /** An edge for our `ContainerMetadatum`. May be used by Relay 1. */
-  containerMetadatumEdge?: Maybe<ContainerMetadatumEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `ContainerMetadatum` mutation. */
-export type UpdateContainerMetadatumPayloadContainerMetadatumEdgeArgs = {
-  orderBy?: Array<ContainerMetadatumOrderBy>;
-};
-
-/** All input for the `updateFederatedSkillCacheById` mutation. */
-export type UpdateFederatedSkillCacheByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `FederatedSkillCache` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `FederatedSkillCache` being updated. */
-  patch: FederatedSkillCachePatch;
-};
-
-/** All input for the `updateFederatedSkillCache` mutation. */
-export type UpdateFederatedSkillCacheInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `FederatedSkillCache` being updated. */
-  patch: FederatedSkillCachePatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `FederatedSkillCache` mutation. */
-export type UpdateFederatedSkillCachePayload = {
-  __typename?: 'UpdateFederatedSkillCachePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `FederatedSkillCache` that was updated by this mutation. */
-  federatedSkillCache?: Maybe<FederatedSkillCache>;
-  /** An edge for our `FederatedSkillCache`. May be used by Relay 1. */
-  federatedSkillCacheEdge?: Maybe<FederatedSkillCacheEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `FederatedSkillCache` mutation. */
-export type UpdateFederatedSkillCachePayloadFederatedSkillCacheEdgeArgs = {
-  orderBy?: Array<FederatedSkillCacheOrderBy>;
-};
-
-/** All input for the `updateFederatedSourceById` mutation. */
-export type UpdateFederatedSourceByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `FederatedSource` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `FederatedSource` being updated. */
-  patch: FederatedSourcePatch;
-};
-
-/** All input for the `updateFederatedSourceByNamespace` mutation. */
-export type UpdateFederatedSourceByNamespaceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  namespace: Scalars['String']['input'];
-  /** An object where the defined keys will be set on the `FederatedSource` being updated. */
-  patch: FederatedSourcePatch;
-};
-
-/** All input for the `updateFederatedSource` mutation. */
-export type UpdateFederatedSourceInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `FederatedSource` being updated. */
-  patch: FederatedSourcePatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `FederatedSource` mutation. */
-export type UpdateFederatedSourcePayload = {
-  __typename?: 'UpdateFederatedSourcePayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `FederatedSource` that was updated by this mutation. */
-  federatedSource?: Maybe<FederatedSource>;
-  /** An edge for our `FederatedSource`. May be used by Relay 1. */
-  federatedSourceEdge?: Maybe<FederatedSourceEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `FederatedSource` mutation. */
-export type UpdateFederatedSourcePayloadFederatedSourceEdgeArgs = {
-  orderBy?: Array<FederatedSourceOrderBy>;
 };
 
 /** All input for the `updateNamespaceById` mutation. */
@@ -5454,218 +2583,6 @@ export type UpdateNamespacePayloadNamespaceEdgeArgs = {
   orderBy?: Array<NamespaceOrderBy>;
 };
 
-/** All input for the `updateNpmDistTagById` mutation. */
-export type UpdateNpmDistTagByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `NpmDistTag` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `NpmDistTag` being updated. */
-  patch: NpmDistTagPatch;
-};
-
-/** All input for the `updateNpmDistTag` mutation. */
-export type UpdateNpmDistTagInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `NpmDistTag` being updated. */
-  patch: NpmDistTagPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `NpmDistTag` mutation. */
-export type UpdateNpmDistTagPayload = {
-  __typename?: 'UpdateNpmDistTagPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `NpmDistTag` that was updated by this mutation. */
-  npmDistTag?: Maybe<NpmDistTag>;
-  /** An edge for our `NpmDistTag`. May be used by Relay 1. */
-  npmDistTagEdge?: Maybe<NpmDistTagEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `NpmDistTag` mutation. */
-export type UpdateNpmDistTagPayloadNpmDistTagEdgeArgs = {
-  orderBy?: Array<NpmDistTagOrderBy>;
-};
-
-/** All input for the `updateNpmMetadatumById` mutation. */
-export type UpdateNpmMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `NpmMetadatum` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `NpmMetadatum` being updated. */
-  patch: NpmMetadatumPatch;
-};
-
-/** All input for the `updateNpmMetadatum` mutation. */
-export type UpdateNpmMetadatumInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `NpmMetadatum` being updated. */
-  patch: NpmMetadatumPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `NpmMetadatum` mutation. */
-export type UpdateNpmMetadatumPayload = {
-  __typename?: 'UpdateNpmMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `NpmMetadatum` that was updated by this mutation. */
-  npmMetadatum?: Maybe<NpmMetadatum>;
-  /** An edge for our `NpmMetadatum`. May be used by Relay 1. */
-  npmMetadatumEdge?: Maybe<NpmMetadatumEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `NpmMetadatum` mutation. */
-export type UpdateNpmMetadatumPayloadNpmMetadatumEdgeArgs = {
-  orderBy?: Array<NpmMetadatumOrderBy>;
-};
-
-/** All input for the `updateOidcIssuerById` mutation. */
-export type UpdateOidcIssuerByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `OidcIssuer` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `OidcIssuer` being updated. */
-  patch: OidcIssuerPatch;
-};
-
-/** All input for the `updateOidcIssuerByIssuer` mutation. */
-export type UpdateOidcIssuerByIssuerInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  issuer: Scalars['String']['input'];
-  /** An object where the defined keys will be set on the `OidcIssuer` being updated. */
-  patch: OidcIssuerPatch;
-};
-
-/** All input for the `updateOidcIssuer` mutation. */
-export type UpdateOidcIssuerInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `OidcIssuer` being updated. */
-  patch: OidcIssuerPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `OidcIssuer` mutation. */
-export type UpdateOidcIssuerPayload = {
-  __typename?: 'UpdateOidcIssuerPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `OidcIssuer` that was updated by this mutation. */
-  oidcIssuer?: Maybe<OidcIssuer>;
-  /** An edge for our `OidcIssuer`. May be used by Relay 1. */
-  oidcIssuerEdge?: Maybe<OidcIssuerEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `OidcIssuer` mutation. */
-export type UpdateOidcIssuerPayloadOidcIssuerEdgeArgs = {
-  orderBy?: Array<OidcIssuerOrderBy>;
-};
-
-/** All input for the `updatePluginById` mutation. */
-export type UpdatePluginByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `Plugin` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `Plugin` being updated. */
-  patch: PluginPatch;
-};
-
-/** All input for the `updatePluginByName` mutation. */
-export type UpdatePluginByNameInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  name: Scalars['String']['input'];
-  /** An object where the defined keys will be set on the `Plugin` being updated. */
-  patch: PluginPatch;
-};
-
-/** All input for the `updatePlugin` mutation. */
-export type UpdatePluginInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `Plugin` being updated. */
-  patch: PluginPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `Plugin` mutation. */
-export type UpdatePluginPayload = {
-  __typename?: 'UpdatePluginPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** The `Plugin` that was updated by this mutation. */
-  plugin?: Maybe<Plugin>;
-  /** An edge for our `Plugin`. May be used by Relay 1. */
-  pluginEdge?: Maybe<PluginEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our update `Plugin` mutation. */
-export type UpdatePluginPayloadPluginEdgeArgs = {
-  orderBy?: Array<PluginOrderBy>;
-};
-
 /** All input for the `updateRepositoryById` mutation. */
 export type UpdateRepositoryByIdInput = {
   /**
@@ -5713,100 +2630,6 @@ export type UpdateRepositoryPayloadRepositoryEdgeArgs = {
   orderBy?: Array<RepositoryOrderBy>;
 };
 
-/** All input for the `updateScanResultById` mutation. */
-export type UpdateScanResultByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `ScanResult` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `ScanResult` being updated. */
-  patch: ScanResultPatch;
-};
-
-/** All input for the `updateScanResult` mutation. */
-export type UpdateScanResultInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `ScanResult` being updated. */
-  patch: ScanResultPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `ScanResult` mutation. */
-export type UpdateScanResultPayload = {
-  __typename?: 'UpdateScanResultPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `ScanResult` that was updated by this mutation. */
-  scanResult?: Maybe<ScanResult>;
-  /** An edge for our `ScanResult`. May be used by Relay 1. */
-  scanResultEdge?: Maybe<ScanResultEdge>;
-};
-
-
-/** The output of our update `ScanResult` mutation. */
-export type UpdateScanResultPayloadScanResultEdgeArgs = {
-  orderBy?: Array<ScanResultOrderBy>;
-};
-
-/** All input for the `updateSchemaMetadatumById` mutation. */
-export type UpdateSchemaMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `SchemaMetadatum` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `SchemaMetadatum` being updated. */
-  patch: SchemaMetadatumPatch;
-};
-
-/** All input for the `updateSchemaMetadatum` mutation. */
-export type UpdateSchemaMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `SchemaMetadatum` being updated. */
-  patch: SchemaMetadatumPatch;
-};
-
-/** The output of our update `SchemaMetadatum` mutation. */
-export type UpdateSchemaMetadatumPayload = {
-  __typename?: 'UpdateSchemaMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `SchemaMetadatum` that was updated by this mutation. */
-  schemaMetadatum?: Maybe<SchemaMetadatum>;
-  /** An edge for our `SchemaMetadatum`. May be used by Relay 1. */
-  schemaMetadatumEdge?: Maybe<SchemaMetadatumEdge>;
-};
-
-
-/** The output of our update `SchemaMetadatum` mutation. */
-export type UpdateSchemaMetadatumPayloadSchemaMetadatumEdgeArgs = {
-  orderBy?: Array<SchemaMetadatumOrderBy>;
-};
-
 /** All input for the `updateTagById` mutation. */
 export type UpdateTagByIdInput = {
   /**
@@ -5852,244 +2675,6 @@ export type UpdateTagPayload = {
 /** The output of our update `Tag` mutation. */
 export type UpdateTagPayloadTagEdgeArgs = {
   orderBy?: Array<TagOrderBy>;
-};
-
-/** All input for the `updateTrustedPublisherById` mutation. */
-export type UpdateTrustedPublisherByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `TrustedPublisher` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `TrustedPublisher` being updated. */
-  patch: TrustedPublisherPatch;
-};
-
-/** All input for the `updateTrustedPublisher` mutation. */
-export type UpdateTrustedPublisherInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `TrustedPublisher` being updated. */
-  patch: TrustedPublisherPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `TrustedPublisher` mutation. */
-export type UpdateTrustedPublisherPayload = {
-  __typename?: 'UpdateTrustedPublisherPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `TrustedPublisher` that was updated by this mutation. */
-  trustedPublisher?: Maybe<TrustedPublisher>;
-  /** An edge for our `TrustedPublisher`. May be used by Relay 1. */
-  trustedPublisherEdge?: Maybe<TrustedPublisherEdge>;
-};
-
-
-/** The output of our update `TrustedPublisher` mutation. */
-export type UpdateTrustedPublisherPayloadTrustedPublisherEdgeArgs = {
-  orderBy?: Array<TrustedPublisherOrderBy>;
-};
-
-/** All input for the `updateUploadSessionById` mutation. */
-export type UpdateUploadSessionByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `UploadSession` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `UploadSession` being updated. */
-  patch: UploadSessionPatch;
-};
-
-/** All input for the `updateUploadSession` mutation. */
-export type UpdateUploadSessionInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `UploadSession` being updated. */
-  patch: UploadSessionPatch;
-  rowId: Scalars['UUID']['input'];
-};
-
-/** The output of our update `UploadSession` mutation. */
-export type UpdateUploadSessionPayload = {
-  __typename?: 'UpdateUploadSessionPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `UploadSession` that was updated by this mutation. */
-  uploadSession?: Maybe<UploadSession>;
-  /** An edge for our `UploadSession`. May be used by Relay 1. */
-  uploadSessionEdge?: Maybe<UploadSessionEdge>;
-};
-
-
-/** The output of our update `UploadSession` mutation. */
-export type UpdateUploadSessionPayloadUploadSessionEdgeArgs = {
-  orderBy?: Array<UploadSessionOrderBy>;
-};
-
-/** All input for the `updateWasmMetadatumById` mutation. */
-export type UpdateWasmMetadatumByIdInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** The globally unique `ID` which will identify a single `WasmMetadatum` to be updated. */
-  id: Scalars['ID']['input'];
-  /** An object where the defined keys will be set on the `WasmMetadatum` being updated. */
-  patch: WasmMetadatumPatch;
-};
-
-/** All input for the `updateWasmMetadatum` mutation. */
-export type UpdateWasmMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  /** An object where the defined keys will be set on the `WasmMetadatum` being updated. */
-  patch: WasmMetadatumPatch;
-};
-
-/** The output of our update `WasmMetadatum` mutation. */
-export type UpdateWasmMetadatumPayload = {
-  __typename?: 'UpdateWasmMetadatumPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-  /** The `WasmMetadatum` that was updated by this mutation. */
-  wasmMetadatum?: Maybe<WasmMetadatum>;
-  /** An edge for our `WasmMetadatum`. May be used by Relay 1. */
-  wasmMetadatumEdge?: Maybe<WasmMetadatumEdge>;
-};
-
-
-/** The output of our update `WasmMetadatum` mutation. */
-export type UpdateWasmMetadatumPayloadWasmMetadatumEdgeArgs = {
-  orderBy?: Array<WasmMetadatumOrderBy>;
-};
-
-export type UploadSession = Node & {
-  __typename?: 'UploadSession';
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  expiresAt: Scalars['Datetime']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  id: Scalars['ID']['output'];
-  offset: Scalars['BigInt']['output'];
-  /** Reads a single `Repository` that is related to this `UploadSession`. */
-  repository?: Maybe<Repository>;
-  repositoryId: Scalars['UUID']['output'];
-  rowId: Scalars['UUID']['output'];
-};
-
-/**
- * A condition to be used against `UploadSession` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type UploadSessionCondition = {
-  /** Checks for equality with the object’s `expiresAt` field. */
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `repositoryId` field. */
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  /** Checks for equality with the object’s `rowId` field. */
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** A connection to a list of `UploadSession` values. */
-export type UploadSessionConnection = {
-  __typename?: 'UploadSessionConnection';
-  /** A list of edges which contains the `UploadSession` and cursor to aid in pagination. */
-  edges: Array<Maybe<UploadSessionEdge>>;
-  /** A list of `UploadSession` objects. */
-  nodes: Array<Maybe<UploadSession>>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `UploadSession` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `UploadSession` edge in the connection. */
-export type UploadSessionEdge = {
-  __typename?: 'UploadSessionEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `UploadSession` at the end of the edge. */
-  node?: Maybe<UploadSession>;
-};
-
-/** A filter to be used against `UploadSession` object types. All fields are combined with a logical ‘and.’ */
-export type UploadSessionFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<UploadSessionFilter>>;
-  /** Filter by the object’s `expiresAt` field. */
-  expiresAt?: InputMaybe<DatetimeFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<UploadSessionFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<UploadSessionFilter>>;
-  /** Filter by the object’s `repository` relation. */
-  repository?: InputMaybe<RepositoryFilter>;
-  /** Filter by the object’s `repositoryId` field. */
-  repositoryId?: InputMaybe<UuidFilter>;
-  /** Filter by the object’s `rowId` field. */
-  rowId?: InputMaybe<UuidFilter>;
-};
-
-/** An input for mutations affecting `UploadSession` */
-export type UploadSessionInput = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  expiresAt: Scalars['Datetime']['input'];
-  offset?: InputMaybe<Scalars['BigInt']['input']>;
-  repositoryId: Scalars['UUID']['input'];
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
-};
-
-/** Methods to use when ordering `UploadSession`. */
-export enum UploadSessionOrderBy {
-  ExpiresAtAsc = 'EXPIRES_AT_ASC',
-  ExpiresAtDesc = 'EXPIRES_AT_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  RepositoryIdAsc = 'REPOSITORY_ID_ASC',
-  RepositoryIdDesc = 'REPOSITORY_ID_DESC',
-  RowIdAsc = 'ROW_ID_ASC',
-  RowIdDesc = 'ROW_ID_DESC'
-}
-
-/** Represents an update to a `UploadSession`. Fields that are set will be updated. */
-export type UploadSessionPatch = {
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  expiresAt?: InputMaybe<Scalars['Datetime']['input']>;
-  offset?: InputMaybe<Scalars['BigInt']['input']>;
-  repositoryId?: InputMaybe<Scalars['UUID']['input']>;
-  rowId?: InputMaybe<Scalars['UUID']['input']>;
 };
 
 export type WasmMetadatum = Node & {
@@ -6149,14 +2734,6 @@ export type WasmMetadatumFilter = {
   or?: InputMaybe<Array<WasmMetadatumFilter>>;
 };
 
-/** An input for mutations affecting `WasmMetadatum` */
-export type WasmMetadatumInput = {
-  artifactId: Scalars['UUID']['input'];
-  exports?: InputMaybe<Scalars['JSON']['input']>;
-  imports?: InputMaybe<Scalars['JSON']['input']>;
-  runtime?: InputMaybe<Scalars['String']['input']>;
-};
-
 /** Methods to use when ordering `WasmMetadatum`. */
 export enum WasmMetadatumOrderBy {
   ArtifactIdAsc = 'ARTIFACT_ID_ASC',
@@ -6166,12 +2743,19 @@ export enum WasmMetadatumOrderBy {
   PrimaryKeyDesc = 'PRIMARY_KEY_DESC'
 }
 
-/** Represents an update to a `WasmMetadatum`. Fields that are set will be updated. */
-export type WasmMetadatumPatch = {
-  artifactId?: InputMaybe<Scalars['UUID']['input']>;
-  exports?: InputMaybe<Scalars['JSON']['input']>;
-  imports?: InputMaybe<Scalars['JSON']['input']>;
-  runtime?: InputMaybe<Scalars['String']['input']>;
+export type Webhook = Node & {
+  __typename?: 'Webhook';
+  createdAt?: Maybe<Scalars['Datetime']['output']>;
+  events: Scalars['JSON']['output'];
+  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
+  id: Scalars['ID']['output'];
+  isActive: Scalars['Boolean']['output'];
+  namespaceId?: Maybe<Scalars['String']['output']>;
+  organizationId: Scalars['String']['output'];
+  rowId: Scalars['UUID']['output'];
+  secret: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['Datetime']['output']>;
+  url: Scalars['String']['output'];
 };
 
 export type CreateArtifactMutationVariables = Exact<{
@@ -6254,41 +2838,60 @@ export type DeleteTagMutation = { __typename?: 'Mutation', deleteTag?: { __typen
 export type NamespacesQueryVariables = Exact<{
   condition?: InputMaybe<NamespaceCondition>;
   first?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['Cursor']['input']>;
 }>;
 
 
-export type NamespacesQuery = { __typename?: 'Query', namespaces?: { __typename?: 'NamespaceConnection', totalCount: number, nodes: Array<{ __typename?: 'Namespace', id: string, rowId: string, name: string, description?: string | null, createdAt?: string | null, repositories: { __typename?: 'RepositoryConnection', totalCount: number } } | null> } | null };
-
-export type NamespaceQueryVariables = Exact<{
-  rowId: Scalars['UUID']['input'];
-}>;
-
-
-export type NamespaceQuery = { __typename?: 'Query', namespace?: { __typename?: 'Namespace', id: string, rowId: string, name: string, description?: string | null, createdAt?: string | null, updatedAt?: string | null, repositories: { __typename?: 'RepositoryConnection', totalCount: number, nodes: Array<{ __typename?: 'Repository', id: string, rowId: string, name: string, description?: string | null, artifactType: string, isPublic: boolean, createdAt?: string | null, artifacts: { __typename?: 'ArtifactConnection', totalCount: number }, tags: { __typename?: 'TagConnection', totalCount: number } } | null> } } | null };
+export type NamespacesQuery = { __typename?: 'Query', namespaces?: { __typename?: 'NamespaceConnection', totalCount: number, nodes: Array<{ __typename?: 'Namespace', id: string, rowId: string, name: string, description?: string | null, createdAt?: string | null, repositories: { __typename?: 'RepositoryConnection', totalCount: number } } | null>, pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, endCursor?: string | null } } | null };
 
 export type NamespaceByNameQueryVariables = Exact<{
   name: Scalars['String']['input'];
 }>;
 
 
-export type NamespaceByNameQuery = { __typename?: 'Query', namespaceByName?: { __typename?: 'Namespace', id: string, rowId: string, name: string, description?: string | null, repositories: { __typename?: 'RepositoryConnection', nodes: Array<{ __typename?: 'Repository', id: string, rowId: string, name: string, artifactType: string, isPublic: boolean } | null> } } | null };
+export type NamespaceByNameQuery = { __typename?: 'Query', namespaceByName?: { __typename?: 'Namespace', id: string, rowId: string, name: string, description?: string | null } | null };
+
+export type NamespaceRepositoryQueryVariables = Exact<{
+  namespaceName: Scalars['String']['input'];
+  repositoryName: Scalars['String']['input'];
+}>;
+
+
+export type NamespaceRepositoryQuery = { __typename?: 'Query', namespaceByName?: { __typename?: 'Namespace', id: string, rowId: string, repositories: { __typename?: 'RepositoryConnection', nodes: Array<{ __typename?: 'Repository', id: string, rowId: string, name: string } | null> } } | null };
 
 export type RepositoryQueryVariables = Exact<{
   rowId: Scalars['UUID']['input'];
 }>;
 
 
-export type RepositoryQuery = { __typename?: 'Query', repository?: { __typename?: 'Repository', id: string, rowId: string, namespaceId: string, name: string, description?: string | null, artifactType: string, isPublic: boolean, downloadCount: string, createdAt?: string | null, updatedAt?: string | null, namespace?: { __typename?: 'Namespace', id: string, rowId: string, name: string } | null, artifacts: { __typename?: 'ArtifactConnection', totalCount: number, nodes: Array<{ __typename?: 'Artifact', id: string, rowId: string, digest: string, size: string, mediaType: string, content?: string | null, createdAt?: string | null, scanResults: { __typename?: 'ScanResultConnection', nodes: Array<{ __typename?: 'ScanResult', status: string, critical: number, high: number, medium: number, low: number, unknown: number, scannedAt?: string | null } | null> } } | null> }, tags: { __typename?: 'TagConnection', totalCount: number, nodes: Array<{ __typename?: 'Tag', id: string, rowId: string, name: string, artifactId: string, createdAt?: string | null, updatedAt?: string | null, artifact?: { __typename?: 'Artifact', digest: string, size: string, scanResults: { __typename?: 'ScanResultConnection', nodes: Array<{ __typename?: 'ScanResult', status: string, critical: number, high: number, medium: number, low: number, unknown: number, scannedAt?: string | null } | null> } } | null } | null> } } | null };
+export type RepositoryQuery = { __typename?: 'Query', repository?: { __typename?: 'Repository', id: string, rowId: string, namespaceId: string, name: string, description?: string | null, artifactType: string, isPublic: boolean, downloadCount: string, createdAt?: string | null, updatedAt?: string | null, namespace?: { __typename?: 'Namespace', id: string, rowId: string, name: string } | null, artifacts: { __typename?: 'ArtifactConnection', totalCount: number }, tags: { __typename?: 'TagConnection', totalCount: number } } | null };
+
+export type RepositoryArtifactsQueryVariables = Exact<{
+  rowId: Scalars['UUID']['input'];
+  first?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+}>;
+
+
+export type RepositoryArtifactsQuery = { __typename?: 'Query', repository?: { __typename?: 'Repository', artifacts: { __typename?: 'ArtifactConnection', nodes: Array<{ __typename?: 'Artifact', id: string, rowId: string, digest: string, size: string, mediaType: string, content?: string | null, createdAt?: string | null, scanResults: { __typename?: 'ScanResultConnection', nodes: Array<{ __typename?: 'ScanResult', status: string, critical: number, high: number, medium: number, low: number, unknown: number, scannedAt?: string | null } | null> } } | null>, pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, endCursor?: string | null } } } | null };
+
+export type RepositoryTagsQueryVariables = Exact<{
+  rowId: Scalars['UUID']['input'];
+  first?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['Cursor']['input']>;
+}>;
+
+
+export type RepositoryTagsQuery = { __typename?: 'Query', repository?: { __typename?: 'Repository', tags: { __typename?: 'TagConnection', nodes: Array<{ __typename?: 'Tag', id: string, rowId: string, name: string, artifactId: string, createdAt?: string | null, updatedAt?: string | null, artifact?: { __typename?: 'Artifact', digest: string, size: string, scanResults: { __typename?: 'ScanResultConnection', nodes: Array<{ __typename?: 'ScanResult', status: string, critical: number, high: number, medium: number, low: number, unknown: number, scannedAt?: string | null } | null> } } | null } | null>, pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, endCursor?: string | null } } } | null };
 
 export type RepositoriesByNamespaceQueryVariables = Exact<{
   namespaceId: Scalars['UUID']['input'];
   first?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['Cursor']['input']>;
 }>;
 
 
-export type RepositoriesByNamespaceQuery = { __typename?: 'Query', repositories?: { __typename?: 'RepositoryConnection', totalCount: number, nodes: Array<{ __typename?: 'Repository', id: string, rowId: string, name: string, description?: string | null, artifactType: string, isPublic: boolean, downloadCount: string, createdAt?: string | null, artifacts: { __typename?: 'ArtifactConnection', totalCount: number }, tags: { __typename?: 'TagConnection', totalCount: number } } | null> } | null };
+export type RepositoriesByNamespaceQuery = { __typename?: 'Query', repositories?: { __typename?: 'RepositoryConnection', totalCount: number, nodes: Array<{ __typename?: 'Repository', id: string, rowId: string, name: string, description?: string | null, artifactType: string, isPublic: boolean, downloadCount: string, createdAt?: string | null, artifacts: { __typename?: 'ArtifactConnection', totalCount: number }, tags: { __typename?: 'TagConnection', totalCount: number } } | null>, pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, endCursor?: string | null } } | null };
 
 export type SearchRepositoriesQueryVariables = Exact<{
   query: Scalars['String']['input'];
@@ -6435,8 +3038,8 @@ export const DeleteTagDocument = gql`
 }
     `;
 export const NamespacesDocument = gql`
-    query Namespaces($condition: NamespaceCondition, $first: Int, $offset: Int) {
-  namespaces(condition: $condition, first: $first, offset: $offset) {
+    query Namespaces($condition: NamespaceCondition, $first: Int, $after: Cursor) {
+  namespaces(condition: $condition, first: $first, after: $after) {
     nodes {
       id
       rowId
@@ -6447,37 +3050,11 @@ export const NamespacesDocument = gql`
         totalCount
       }
     }
-    totalCount
-  }
-}
-    `;
-export const NamespaceDocument = gql`
-    query Namespace($rowId: UUID!) {
-  namespace(rowId: $rowId) {
-    id
-    rowId
-    name
-    description
-    createdAt
-    updatedAt
-    repositories {
-      nodes {
-        id
-        rowId
-        name
-        description
-        artifactType
-        isPublic
-        createdAt
-        artifacts {
-          totalCount
-        }
-        tags {
-          totalCount
-        }
-      }
-      totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
     }
+    totalCount
   }
 }
     `;
@@ -6488,13 +3065,19 @@ export const NamespaceByNameDocument = gql`
     rowId
     name
     description
-    repositories {
+  }
+}
+    `;
+export const NamespaceRepositoryDocument = gql`
+    query NamespaceRepository($namespaceName: String!, $repositoryName: String!) {
+  namespaceByName(name: $namespaceName) {
+    id
+    rowId
+    repositories(condition: {name: $repositoryName}, first: 1) {
       nodes {
         id
         rowId
         name
-        artifactType
-        isPublic
       }
     }
   }
@@ -6518,7 +3101,19 @@ export const RepositoryDocument = gql`
       rowId
       name
     }
-    artifacts(orderBy: [PRIMARY_KEY_DESC]) {
+    artifacts {
+      totalCount
+    }
+    tags {
+      totalCount
+    }
+  }
+}
+    `;
+export const RepositoryArtifactsDocument = gql`
+    query RepositoryArtifacts($rowId: UUID!, $first: Int, $after: Cursor) {
+  repository(rowId: $rowId) {
+    artifacts(orderBy: [PRIMARY_KEY_DESC], first: $first, after: $after) {
       nodes {
         id
         rowId
@@ -6539,9 +3134,18 @@ export const RepositoryDocument = gql`
           }
         }
       }
-      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
     }
-    tags {
+  }
+}
+    `;
+export const RepositoryTagsDocument = gql`
+    query RepositoryTags($rowId: UUID!, $first: Int, $after: Cursor) {
+  repository(rowId: $rowId) {
+    tags(first: $first, after: $after) {
       nodes {
         id
         rowId
@@ -6565,17 +3169,20 @@ export const RepositoryDocument = gql`
           }
         }
       }
-      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
     }
   }
 }
     `;
 export const RepositoriesByNamespaceDocument = gql`
-    query RepositoriesByNamespace($namespaceId: UUID!, $first: Int, $offset: Int) {
+    query RepositoriesByNamespace($namespaceId: UUID!, $first: Int, $after: Cursor) {
   repositories(
     condition: {namespaceId: $namespaceId}
     first: $first
-    offset: $offset
+    after: $after
   ) {
     nodes {
       id
@@ -6592,6 +3199,10 @@ export const RepositoriesByNamespaceDocument = gql`
       tags {
         totalCount
       }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
     }
     totalCount
   }
@@ -6661,14 +3272,20 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     Namespaces(variables?: NamespacesQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<NamespacesQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<NamespacesQuery>({ document: NamespacesDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'Namespaces', 'query', variables);
     },
-    Namespace(variables: NamespaceQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<NamespaceQuery> {
-      return withWrapper((wrappedRequestHeaders) => client.request<NamespaceQuery>({ document: NamespaceDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'Namespace', 'query', variables);
-    },
     NamespaceByName(variables: NamespaceByNameQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<NamespaceByNameQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<NamespaceByNameQuery>({ document: NamespaceByNameDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'NamespaceByName', 'query', variables);
     },
+    NamespaceRepository(variables: NamespaceRepositoryQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<NamespaceRepositoryQuery> {
+      return withWrapper((wrappedRequestHeaders) => client.request<NamespaceRepositoryQuery>({ document: NamespaceRepositoryDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'NamespaceRepository', 'query', variables);
+    },
     Repository(variables: RepositoryQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RepositoryQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<RepositoryQuery>({ document: RepositoryDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'Repository', 'query', variables);
+    },
+    RepositoryArtifacts(variables: RepositoryArtifactsQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RepositoryArtifactsQuery> {
+      return withWrapper((wrappedRequestHeaders) => client.request<RepositoryArtifactsQuery>({ document: RepositoryArtifactsDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RepositoryArtifacts', 'query', variables);
+    },
+    RepositoryTags(variables: RepositoryTagsQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RepositoryTagsQuery> {
+      return withWrapper((wrappedRequestHeaders) => client.request<RepositoryTagsQuery>({ document: RepositoryTagsDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RepositoryTags', 'query', variables);
     },
     RepositoriesByNamespace(variables: RepositoriesByNamespaceQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RepositoriesByNamespaceQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<RepositoriesByNamespaceQuery>({ document: RepositoriesByNamespaceDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RepositoriesByNamespace', 'query', variables);
