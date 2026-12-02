@@ -1,5 +1,15 @@
+import ogImageAsset from "@/assets/og/og.png?url";
 import app from "@/lib/config/app.config";
 import { BASE_URL } from "@/lib/config/env.config";
+
+/**
+ * Absolute URL of the default share image. It is imported so Vite fingerprints
+ * it (`/assets/og-<hash>.png`): link previews cache an image by URL for days,
+ * so a changed image must get a new URL, and the hash does that automatically.
+ * The unversioned `public/og.png` keeps serving links already shared
+ */
+const defaultOgImage = () =>
+  BASE_URL ? new URL(ogImageAsset, BASE_URL).toString() : ogImageAsset;
 
 /** Parameters for generating page meta tags */
 interface Params {
@@ -60,9 +70,9 @@ const createMetaTags = ({
         ]
       : [
           // TODO dynamic OG/static improve
-          { name: "twitter:image", content: `${BASE_URL}/og.png` },
+          { name: "twitter:image", content: defaultOgImage() },
           { name: "twitter:card", content: "summary_large_image" },
-          { property: "og:image", content: `${BASE_URL}/og.png` },
+          { property: "og:image", content: defaultOgImage() },
           { property: "og:image:width", content: "1200" },
           { property: "og:image:height", content: "630" },
         ]),
