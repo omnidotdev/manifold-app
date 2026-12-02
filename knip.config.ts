@@ -43,6 +43,8 @@ const knipConfig: KnipConfig = {
     "src/server/functions/entitlements.ts",
   ],
   ignoreDependencies: [
+    // used by src/lib/graphql/queryCost.test.ts (test files are ignored above)
+    "@escape.tech/graphql-armor-cost-limit",
     "dotenv",
     "@faker-js/faker",
     "@happy-dom/global-registrator",
