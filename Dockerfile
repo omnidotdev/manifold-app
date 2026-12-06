@@ -29,7 +29,7 @@ ARG GIT_SHA=unknown
 RUN bun run build
 
 # Run (Node runtime needed for TanStack Start/Nitro)
-FROM node:22-alpine AS runner
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/.output ./.output
