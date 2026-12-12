@@ -30,6 +30,8 @@ describe("isSessionDegraded", () => {
 describe("toClientSession", () => {
   const fullSession: GetAuthSession = {
     accessToken: "at_live",
+    authStatus: "active",
+    idpSessionHash: "sid_hash",
     organizations: [
       {
         id: "org_1",
@@ -71,6 +73,8 @@ describe("toClientSession", () => {
     expect(toClientSession(fullSession)).toEqual({
       accessToken: "at_live",
       organizations: fullSession.organizations,
+      authStatus: "active",
+      idpSessionHash: "sid_hash",
       user: {
         id: "user_1",
         name: "Ada",

@@ -1,4 +1,4 @@
-import type { OrganizationClaim } from "@omnidotdev/providers/auth";
+import type { AuthStatus, OrganizationClaim } from "@omnidotdev/providers/auth";
 import type { GetAuthSession } from "@/lib/auth/getAuth";
 
 /**
@@ -28,6 +28,16 @@ export const isSessionDegraded = (
 export type ClientSession = {
   accessToken?: string;
   organizations: OrganizationClaim[];
+  /**
+   * How the identity provider judges the sign-in, so the browser restores an
+   * ended sign-in once across tabs (see `useIdentitySync`)
+   */
+  authStatus: AuthStatus;
+  /**
+   * Fingerprint of the identity provider session the sign-in belongs to, so
+   * the browser notices that session was replaced by the same account
+   */
+  idpSessionHash?: string;
   user: {
     id: string;
     name: string;
@@ -43,6 +53,8 @@ export type ClientSession = {
 export const toClientSession = (session: GetAuthSession): ClientSession => ({
   accessToken: session.accessToken,
   organizations: session.organizations,
+  authStatus: session.authStatus,
+  idpSessionHash: session.idpSessionHash,
   user: {
     id: session.user.id,
     name: session.user.name,
