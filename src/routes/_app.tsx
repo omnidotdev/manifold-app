@@ -13,8 +13,9 @@ import {
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 
 export const Route = createFileRoute("/_app")({
-  beforeLoad: async ({ context: { auth } }) => {
-    if (!auth) throw redirect({ to: "/" });
+  beforeLoad: async ({ context: { auth }, location }) => {
+    // keep the page asked for (an email link, say) through sign-in
+    if (!auth) throw redirect({ to: "/", search: { redirect: location.href } });
   },
   component: AuthLayout,
 });

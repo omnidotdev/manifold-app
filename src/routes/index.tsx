@@ -1,7 +1,12 @@
+import {
+  startSignInOnce,
+  validateReturnSearch,
+} from "@omnidotdev/providers/react";
 import { Button } from "@omnidotdev/thornberry/button";
 import { useMutation } from "@tanstack/react-query";
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useEffect } from "react";
 
 import ManifoldMark from "@/components/brand/ManifoldMark";
 import authClient from "@/lib/auth/authClient";
@@ -10,9 +15,13 @@ import createMetaTags from "@/lib/util/createMetaTags";
 const DOCS_URL = "https://docs.omni.dev/products/manifold";
 
 export const Route = createFileRoute("/")({
-  beforeLoad: ({ context: { auth }, preload }) => {
+  // A signed-in page reached while signed out arrives with that page in
+  // `redirect` (same-origin paths only), and sign-in returns to it
+  validateSearch: validateReturnSearch,
+  beforeLoad: ({ context: { auth }, preload, search }) => {
     // skip during preload so hovering this link does not navigate authed users
-    if (!preload && auth) throw redirect({ to: "/registry" });
+    if (!preload && auth)
+      throw redirect({ href: search.redirect ?? "/registry" });
   },
   head: () => ({
     meta: createMetaTags({
@@ -127,15 +136,23 @@ const FLOWS: Array<{
 ];
 
 function HomePage() {
+  const { redirect: returnTo } = Route.useSearch();
+
   // Only renders for signed-out visitors (authed users redirect to /registry)
   const { mutateAsync: signIn, isPending } = useMutation({
     mutationFn: async () =>
       await authClient.signIn.social({
         provider: "omni",
-        callbackURL: "/registry",
+        callbackURL: returnTo ?? "/registry",
         disableRedirect: false,
       }),
   });
+
+  // A link to a signed-in page goes straight on to sign-in; one tab starts
+  // it and the others reload once it is done
+  useEffect(() => {
+    if (returnTo) startSignInOnce(() => signIn());
+  }, [returnTo, signIn]);
 
   return (
     <div className="dark relative -mt-[66px] overflow-hidden bg-[#060709] text-[#f2f4fa]">
