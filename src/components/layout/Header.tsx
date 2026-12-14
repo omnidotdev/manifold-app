@@ -1,7 +1,12 @@
 import { MenuRootProvider, useMenu } from "@ark-ui/react";
+import { safeReturnPath } from "@omnidotdev/providers/react";
 import { Button } from "@omnidotdev/thornberry/button";
 import { useMutation } from "@tanstack/react-query";
-import { useLocation, useRouteContext } from "@tanstack/react-router";
+import {
+  useLocation,
+  useRouteContext,
+  useSearch,
+} from "@tanstack/react-router";
 import { ExternalLinkIcon, Menu as MenuIcon } from "lucide-react";
 
 import { InternalLink } from "@/components/core";
@@ -46,6 +51,7 @@ const AUTHED_NAV_LINKS = [
 const Header = () => {
   const { auth } = useRouteContext({ strict: false });
   const location = useLocation();
+  const search = useSearch({ strict: false }) as { redirect?: unknown };
 
   const accountMenu = useMenu();
   const navMenu = useMenu();
@@ -56,7 +62,8 @@ const Header = () => {
     mutationFn: async () =>
       await authClient.signIn.social({
         provider: "omni",
-        callbackURL: location.pathname,
+        // return to the page asked for, when the landing carries one
+        callbackURL: safeReturnPath(search.redirect) ?? location.pathname,
         disableRedirect: false,
       }),
   });
