@@ -1,4 +1,5 @@
 import { useSessionRefresh } from "@omnidotdev/providers/react";
+import { jsonLdScript, webSiteJsonLd } from "@omnidotdev/providers/seo";
 import { AppUpdateNotice } from "@omnidotdev/thornberry/app-update";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
@@ -187,18 +188,7 @@ export const Route = createRootRouteWithContext<{
         href: "/brand/apple-touch-icon.png",
       },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: app.name,
-          url: app.url,
-          description: app.description,
-        }),
-      },
-    ],
+    scripts: [jsonLdScript(webSiteJsonLd(app))],
   }),
   loader: () => getThemeServerFn(),
   errorComponent: DefaultCatchBoundary,
