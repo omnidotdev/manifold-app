@@ -1,5 +1,19 @@
 # @omnidotdev/manifold-app
 
+## 0.1.1
+
+### Patch Changes
+
+- [#116](https://github.com/omnidotdev/manifold-app/pull/116) [`2397b77`](https://github.com/omnidotdev/manifold-app/commit/2397b7724d5b2265382b4937bdd5fafe5d5d6c3e) Thanks [@coopbri](https://github.com/coopbri)! - Signing in to Manifold works again. After the last update, signing in could bring you back to the same page still signed out; Manifold now picks up your sign-in as before.
+
+- [#114](https://github.com/omnidotdev/manifold-app/pull/114) [`e782e4a`](https://github.com/omnidotdev/manifold-app/commit/e782e4aeeaea912a1d24a382f30e9cc874ae294c) Thanks [@coopbri](https://github.com/coopbri)! - Signing out of Omni and back in somewhere else no longer leaves Manifold's pages empty. Manifold notices its sign-in ended and signs you back in on its own (with no prompt while your Omni sign-in is active), returning you to the same page. With several Manifold tabs open, one tab signs in and the others reload once it is done, so sign-in no longer fails when tabs race. If signing back in on its own does not work, the page offers a "Sign in again" button instead.
+
+- [#120](https://github.com/omnidotdev/manifold-app/pull/120) [`34e32ae`](https://github.com/omnidotdev/manifold-app/commit/34e32aeedd041bcb39e6a7b53c36177db360729a) Thanks [@coopbri](https://github.com/coopbri)! - The app now serves its own robots.txt and sitemap.xml, so search engines find its public pages at their current address. The structured data in each page's head is now escaped safely.
+
+- [#118](https://github.com/omnidotdev/manifold-app/pull/118) [`e0dddc1`](https://github.com/omnidotdev/manifold-app/commit/e0dddc1660a03c5557a8f5568fb65d7719dcc28e) Thanks [@coopbri](https://github.com/coopbri)! - Opening a Manifold link while signed out (a link to a package or schema, say) now goes straight to sign-in and returns to that page afterwards, instead of landing on the registry home.
+
+- [#121](https://github.com/omnidotdev/manifold-app/pull/121) [`94563f1`](https://github.com/omnidotdev/manifold-app/commit/94563f12062821d2566f8767fd96e26e26845d3d) Thanks [@coopbri](https://github.com/coopbri)! - Stay signed in when you sign in to another Omni app.
+
 ## 0.1.0
 
 ### Minor Changes
