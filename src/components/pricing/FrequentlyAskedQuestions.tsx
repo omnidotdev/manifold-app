@@ -16,8 +16,7 @@ const FAQ = [
   },
   {
     question: "What payment methods do you accept?",
-    answer:
-      "We accept a wide variety of payment methods, including all major credit card providers and PayPal.",
+    answer: "We accept all major credit and debit cards.",
   },
   {
     question: "What happens to my data if I cancel?",
