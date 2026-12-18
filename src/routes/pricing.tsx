@@ -11,6 +11,7 @@ import { getOrgSubscription } from "@/server/functions/subscriptions";
 import type { Price } from "@/components/pricing";
 import type { Subscription } from "@/lib/providers/billing";
 
+// catalog-snapshot: manifold name features (omni-api planConfigs.ts)
 const FREE_PRICE: Price = {
   id: "free-price",
   active: true,
