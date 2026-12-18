@@ -1,5 +1,6 @@
+import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
 import { useQuery } from "@tanstack/react-query";
-import { Outlet, createFileRoute } from "@tanstack/react-router";
+import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { useWorkspace } from "@/lib/context";
@@ -7,9 +8,13 @@ import { getOrganizationBySlug } from "@/server/functions/organizations";
 
 import type { Workspace } from "@/lib/context";
 
+// `/@Acme` moves to `/@acme` for good: the handle is stored lowercase
+const toLowercase = createLowercaseRedirect({ redirect });
+
 export const Route = createFileRoute("/_app/@{$workspaceSlug}")({
-  beforeLoad: async ({ params }) => {
-    return { workspaceSlug: params.workspaceSlug };
+  beforeLoad: async (ctx) => {
+    toLowercase(ctx);
+    return { workspaceSlug: ctx.params.workspaceSlug };
   },
   component: WorkspaceLayout,
 });
@@ -23,7 +28,10 @@ function WorkspaceLayout() {
   const { workspaceSlug } = Route.useParams();
   const { workspaces, activeWorkspace, setActiveWorkspace } = useWorkspace();
 
-  const claimOrg = workspaces.find((o) => o.slug === workspaceSlug);
+  // a workspace made before handles were lowercase may still carry capitals
+  const claimOrg = workspaces.find(
+    (o) => o.slug.toLowerCase() === workspaceSlug.toLowerCase(),
+  );
 
   // A just-created organization is not yet in the JWT claims (the org list is
   // hydrated from a short-lived cache), so fall back to a live Gatekeeper lookup

@@ -16,7 +16,9 @@ function WorkspaceHome() {
   const { workspaceSlug } = Route.useParams();
   const { workspaces } = useWorkspace();
 
-  const org = workspaces.find((o) => o.slug === workspaceSlug);
+  const org = workspaces.find(
+    (o) => o.slug.toLowerCase() === workspaceSlug.toLowerCase(),
+  );
 
   if (!org) return null;
 

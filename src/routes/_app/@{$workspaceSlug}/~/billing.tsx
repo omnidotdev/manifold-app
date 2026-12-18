@@ -21,7 +21,9 @@ function WorkspaceBillingPage() {
   const router = useRouter();
   const { workspaces } = useWorkspace();
 
-  const org = workspaces.find((o) => o.slug === workspaceSlug);
+  const org = workspaces.find(
+    (o) => o.slug.toLowerCase() === workspaceSlug.toLowerCase(),
+  );
 
   // Billing is scoped to the workspace level
   const workspaceId = org?.id ?? "";
