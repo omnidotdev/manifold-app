@@ -11,6 +11,7 @@ import { getOrgSubscription } from "@/server/functions/subscriptions";
 import type { Price } from "@/components/pricing";
 import type { Subscription } from "@/lib/providers/billing";
 
+// catalog-snapshot: manifold name features (omni-api planConfigs.ts)
 const FREE_PRICE: Price = {
   id: "free-price",
   active: true,
@@ -23,6 +24,7 @@ const FREE_PRICE: Price = {
     description: "Your personal artifact hub, free forever.",
     marketing_features: [
       { name: "3 private repos" },
+      { name: "1 namespace" },
       { name: "2 GB storage" },
       { name: "10 GB bandwidth/month" },
     ],
