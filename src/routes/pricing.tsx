@@ -24,6 +24,7 @@ const FREE_PRICE: Price = {
     description: "Your personal artifact hub, free forever.",
     marketing_features: [
       { name: "3 private repos" },
+      { name: "1 namespace" },
       { name: "2 GB storage" },
       { name: "10 GB bandwidth/month" },
     ],
