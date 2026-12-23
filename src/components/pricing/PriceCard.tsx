@@ -2,6 +2,13 @@ import { Format } from "@ark-ui/react";
 import { workspacesUrl } from "@omnidotdev/providers/react";
 import { Button } from "@omnidotdev/thornberry/button";
 import {
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardRoot,
+  CardTitle,
+} from "@omnidotdev/thornberry/card";
+import {
   WorkspaceMenu,
   toWorkspaceOption,
 } from "@omnidotdev/thornberry/workspace-switcher";
@@ -13,13 +20,6 @@ import {
 } from "@tanstack/react-router";
 import { CheckIcon, PlusIcon } from "lucide-react";
 
-import {
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardRoot,
-  CardTitle,
-} from "@/components/ui/card";
 import authClient from "@/lib/auth/authClient";
 import useHubLoginHint from "@/lib/auth/useHubLoginHint";
 import { upgradePlanUrl } from "@/lib/billing/hubLinks";
