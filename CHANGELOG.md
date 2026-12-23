@@ -1,5 +1,23 @@
 # @omnidotdev/manifold-app
 
+## 0.1.2
+
+### Patch Changes
+
+- [#92](https://github.com/omnidotdev/manifold-app/pull/92) [`4c8f8b6`](https://github.com/omnidotdev/manifold-app/commit/4c8f8b6f04a163124f2f8c977eeefd5f6d636a98) Thanks [@coopbri](https://github.com/coopbri)! - Picking an option from a dropdown whose list hangs below the bottom of a dialog (for example, a token's expiry) no longer closes the dialog.
+
+- [#126](https://github.com/omnidotdev/manifold-app/pull/126) [`ab0610f`](https://github.com/omnidotdev/manifold-app/commit/ab0610ffa3f2d2c1a5dcbf4ad36690a901d78fca) Thanks [@coopbri](https://github.com/coopbri)! - Self-hosted installs no longer trust a client-sent `cf-connecting-ip` header for sign-in rate limits and session IPs. Set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` when the app runs behind Cloudflare.
+
+- [#125](https://github.com/omnidotdev/manifold-app/pull/125) [`49d74ba`](https://github.com/omnidotdev/manifold-app/commit/49d74ba0d69d28bd54714682c2738bc86b624f0c) Thanks [@coopbri](https://github.com/coopbri)! - The pricing FAQ now lists the payment methods checkout accepts: credit and debit cards.
+
+- [#122](https://github.com/omnidotdev/manifold-app/pull/122) [`f44a04e`](https://github.com/omnidotdev/manifold-app/commit/f44a04efdd4c1447bd7d203c6ffc7bbc0be0d135) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#124](https://github.com/omnidotdev/manifold-app/pull/124) [`8d535c0`](https://github.com/omnidotdev/manifold-app/commit/8d535c01a82a27bd32b4bcc6162baee264c57eee) Thanks [@coopbri](https://github.com/coopbri)! - The Free plan on the pricing page now lists its 1 namespace.
+
+- [#90](https://github.com/omnidotdev/manifold-app/pull/90) [`09ec00e`](https://github.com/omnidotdev/manifold-app/commit/09ec00e847a1a8dc1795b360cb79f1545d43e054) Thanks [@coopbri](https://github.com/coopbri)! - Dialogs, dropdowns, menus, cards, tabs, and form fields now use the shared Omni components, so they match the rest of Omni. Deleting a schema or revoking a token now confirms in the shared confirmation dialog, which shows progress and any error while the action runs. Menu items show a pointer, and dialogs keep a gutter on phones.
+
+  Press `?` anywhere, or pick "Keyboard shortcuts" in the command palette, to see every keyboard shortcut.
+
 ## 0.1.1
 
 ### Patch Changes
