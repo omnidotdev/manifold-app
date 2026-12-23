@@ -1,6 +1,21 @@
 import { MenuRootProvider, useMenu } from "@ark-ui/react";
 import { safeReturnPath } from "@omnidotdev/providers/react";
+import {
+  AvatarFallback,
+  AvatarImage,
+  AvatarRoot,
+} from "@omnidotdev/thornberry/avatar";
 import { Button } from "@omnidotdev/thornberry/button";
+import {
+  MenuContent,
+  MenuItem,
+  MenuItemGroup,
+  MenuItemGroupLabel,
+  MenuItemText,
+  MenuPositioner,
+  MenuSeparator,
+  MenuTrigger,
+} from "@omnidotdev/thornberry/menu";
 import { useMutation } from "@tanstack/react-query";
 import {
   useLocation,
@@ -11,21 +26,6 @@ import { ExternalLinkIcon, Menu as MenuIcon } from "lucide-react";
 
 import { InternalLink } from "@/components/core";
 import { ThemeToggle } from "@/components/layout";
-import {
-  AvatarFallback,
-  AvatarImage,
-  AvatarRoot,
-} from "@/components/ui/avatar";
-import {
-  MenuContent,
-  MenuItem,
-  MenuItemGroup,
-  MenuItemGroupLabel,
-  MenuItemText,
-  MenuPositioner,
-  MenuSeparator,
-  MenuTrigger,
-} from "@/components/ui/menu";
 import WorkspaceSwitcher from "@/components/workspaces/WorkspaceSwitcher";
 import authClient from "@/lib/auth/authClient";
 import signOut from "@/lib/auth/signOut";
